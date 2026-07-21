@@ -332,7 +332,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
             >
               {/* Peeled corner */}
               <PeeledCorner />
-              <AvatarIllustration isDark={isDark} />
+              <img
+                src="/avatar.jpg"
+                alt="Bharath Kalyan illustrated avatar"
+                className="w-full h-full object-cover"
+              />
             </div>
 
             {/* Below card badge */}
