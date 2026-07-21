@@ -1,62 +1,77 @@
 import React, { useEffect, useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { 
-  Code2, Database, Atom, FileCode, Server, BarChart3, Table, Brain, Layout, GitBranch, Layers, Flame, Globe, Terminal 
+import { useTheme } from '../context/ThemeContext';
+import {
+  Code2, Database, Atom, FileCode, Server, BarChart3, Table, Brain, Layout, GitBranch, Layers, Flame, Globe, Terminal
 } from 'lucide-react';
 
 export const MarqueeSection: React.FC = () => {
-  const [scrollY, setScrollY] = useState(0);
+  const { isDark } = useTheme();
+  const ink = isDark ? '#FFFFFF' : '#111111';
+  const shadowColor = isDark ? '#FFFFFF' : '#111111';
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const pillColors = ['#FFD84D', '#6FE8E0', '#A8F5A2', '#FFB3D1', '#FFFFFF'];
 
   const getIcon = (iconName: string) => {
+    const size = 'w-4 h-4';
     switch (iconName) {
-      case 'Code2': return <Code2 className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Database': return <Database className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Atom': return <Atom className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'FileCode': return <FileCode className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Server': return <Server className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'BarChart3': return <BarChart3 className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Table': return <Table className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Brain': return <Brain className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Layout': return <Layout className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'GitBranch': return <GitBranch className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Layers': return <Layers className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Flame': return <Flame className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Globe': return <Globe className="w-4 h-4 text-[#7DF9FF]" />;
-      case 'Terminal': return <Terminal className="w-4 h-4 text-[#7DF9FF]" />;
-      default: return <Code2 className="w-4 h-4 text-[#7DF9FF]" />;
+      case 'Code2': return <Code2 className={size} />;
+      case 'Database': return <Database className={size} />;
+      case 'Atom': return <Atom className={size} />;
+      case 'FileCode': return <FileCode className={size} />;
+      case 'Server': return <Server className={size} />;
+      case 'BarChart3': return <BarChart3 className={size} />;
+      case 'Table': return <Table className={size} />;
+      case 'Brain': return <Brain className={size} />;
+      case 'Layout': return <Layout className={size} />;
+      case 'GitBranch': return <GitBranch className={size} />;
+      case 'Layers': return <Layers className={size} />;
+      case 'Flame': return <Flame className={size} />;
+      case 'Globe': return <Globe className={size} />;
+      case 'Terminal': return <Terminal className={size} />;
+      default: return <Code2 className={size} />;
     }
   };
 
-  // Tripled tech items array for infinite marquee
-  const items = [...PORTFOLIO_DATA.techStack, ...PORTFOLIO_DATA.techStack, ...PORTFOLIO_DATA.techStack];
-
-  const parallaxOffset = scrollY * 0.12;
+  // Tripled for infinite marquee
+  const items = [
+    ...PORTFOLIO_DATA.techStack,
+    ...PORTFOLIO_DATA.techStack,
+    ...PORTFOLIO_DATA.techStack,
+  ];
 
   return (
-    <div className="w-full py-10 overflow-hidden border-y border-white/10 bg-[#0A0E12]/90 relative z-20">
+    <div
+      className="w-full py-8 overflow-hidden relative"
+      style={{
+        backgroundColor: isDark ? '#111111' : '#FFD84D',
+        borderTop: `3px solid ${ink}`,
+        borderBottom: `3px solid ${ink}`,
+      }}
+    >
       <div
-        className="flex gap-6 whitespace-nowrap will-change-transform animate-marquee"
-        style={{
-          transform: `translateX(-${parallaxOffset % 300}px)`
-        }}
+        className="flex gap-4 whitespace-nowrap will-change-transform animate-marquee"
       >
-        {items.map((tech, index) => (
-          <div
-            key={`${tech.name}-${index}`}
-            className="glass-panel px-6 py-3 rounded-full flex items-center gap-3 font-mono text-sm text-gray-200 border border-[#7DF9FF]/20 shrink-0 hover:border-[#7DF9FF] hover:bg-[#7DF9FF]/10 transition-colors duration-200 shadow-md"
-          >
-            {getIcon(tech.icon)}
-            <span>{tech.name}</span>
-          </div>
-        ))}
+        {items.map((tech, index) => {
+          const colorIdx = index % pillColors.length;
+          const bgColor = colorIdx === 4 ? (isDark ? '#222222' : '#FFFFFF') : pillColors[colorIdx];
+          return (
+            <div
+              key={`${tech.name}-${index}`}
+              className="flex items-center gap-2.5 px-5 py-2.5 shrink-0 font-poppins font-bold text-sm"
+              style={{
+                background: bgColor,
+                border: `2px solid ${ink}`,
+                borderRadius: '8px',
+                boxShadow: `3px 3px 0px ${shadowColor}`,
+                color: '#111111',
+              }}
+            >
+              <span style={{ color: '#111111' }}>{getIcon(tech.icon)}</span>
+              {tech.name}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

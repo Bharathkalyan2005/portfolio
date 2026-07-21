@@ -4,42 +4,41 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        signal: {
-          bg: '#0A0E12',
-          surface: '#0D1218',
-          cyan: '#7DF9FF',
-          blue: '#4C7CF0',
-          text: '#B8C4D9',
-        },
-        pulse: {
-          bg: '#08090C',
-          card: '#101218',
-          pink: '#FF6B9D',
-          purple: '#C471ED',
-          cyan: '#12D8FA',
-          text: '#A8ACB8',
-        },
-        ledger: {
-          bg: '#F7F5F0',
-          ink: '#1C1B19',
-          terracotta: '#B14B2C',
-          hoverBg: '#EFEBE2',
-        }
+        yellow: '#FFD84D',
+        cyan: '#6FE8E0',
+        ink: '#111111',
+        'light-green': '#A8F5A2',
+        'soft-pink': '#FFB3D1',
       },
       fontFamily: {
-        space: ['"Space Grotesk"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-        sora: ['"Sora"', 'sans-serif'],
-        fraunces: ['"Fraunces"', 'serif'],
-        inter: ['"Inter"', 'sans-serif'],
+        poppins: ['"Poppins"', 'sans-serif'],
+        baloo: ['"Baloo 2"', 'sans-serif'],
+        caveat: ['"Caveat"', 'cursive'],
+        hand: ['"Caveat"', 'cursive'],
+      },
+      boxShadow: {
+        'brutal': '6px 6px 0px #111111',
+        'brutal-sm': '4px 4px 0px #111111',
+        'brutal-lg': '8px 8px 0px #111111',
+        'brutal-white': '6px 6px 0px #FFFFFF',
+        'brutal-hover': '3px 3px 0px #111111',
+        'brutal-yellow': '6px 6px 0px #FFD84D',
+        'brutal-cyan': '6px 6px 0px #6FE8E0',
+      },
+      borderRadius: {
+        'brutal': '10px',
+        'brutal-sm': '8px',
+        'brutal-lg': '12px',
       },
       animation: {
-        'marquee': 'marquee 25s linear infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+        'marquee': 'marquee 30s linear infinite',
+        'float': 'float 5s ease-in-out infinite',
+        'float-slow': 'float 7s ease-in-out infinite',
+        'wiggle': 'wiggle 2s ease-in-out infinite',
       },
       keyframes: {
         marquee: {
@@ -48,11 +47,11 @@ export default {
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-12px)' },
+          '50%': { transform: 'translateY(-10px)' },
         },
-        'pulse-glow': {
-          '0%, 100%': { opacity: '0.15' },
-          '50%': { opacity: '0.3' },
+        wiggle: {
+          '0%, 100%': { transform: 'rotate(-2deg)' },
+          '50%': { transform: 'rotate(2deg)' },
         }
       }
     },

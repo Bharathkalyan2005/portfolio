@@ -1,122 +1,186 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { AnimatedText } from './AnimatedText';
-import { ContactButton } from './Buttons';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { MapPin, GraduationCap, Briefcase, Code, Circle, Hexagon, Square } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { MapPin, GraduationCap, Briefcase } from 'lucide-react';
 
 interface AboutSectionProps {
   onContactClick: () => void;
 }
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) => {
+  const { isDark } = useTheme();
+  const ink = isDark ? '#FFFFFF' : '#111111';
+  const shadowColor = isDark ? '#FFFFFF' : '#111111';
+  const bg = isDark ? '#111111' : '#FFFFFF';
+
   return (
-    <section id="about" className="relative min-h-screen flex flex-col justify-center items-center px-5 sm:px-8 md:px-10 py-24 overflow-hidden bg-[#0A0E12]">
-      {/* Corner Satellite Floating Glass Shapes */}
-      {/* Top Left: Rounded Square */}
-      <motion.div
-        initial={{ opacity: 0, x: -80 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, delay: 0.1 }}
-        className="absolute top-16 left-8 md:left-16 glass-panel p-4 border border-[#7DF9FF]/30 hidden sm:block animate-float pointer-events-none"
-      >
-        <Square className="w-8 h-8 text-[#7DF9FF]/60 stroke-[1.5]" />
-      </motion.div>
+    <section
+      id="about"
+      className="relative py-24 px-5 md:px-10 overflow-hidden"
+      style={{ backgroundColor: isDark ? '#1A1A1A' : '#F7F7F7' }}
+    >
+      {/* Background dots */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #CCCCCC 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+          opacity: isDark ? 0.15 : 0.5,
+        }}
+      />
 
-      {/* Top Right: Dotted Circle */}
-      <motion.div
-        initial={{ opacity: 0, x: 80 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, delay: 0.2 }}
-        className="absolute top-20 right-8 md:right-16 glass-panel p-4 border border-[#4C7CF0]/30 hidden sm:block animate-float pointer-events-none"
-        style={{ animationDelay: '1.5s' }}
-      >
-        <Circle className="w-8 h-8 text-[#4C7CF0]/60 stroke-[1.5] stroke-dasharray-2" />
-      </motion.div>
-
-      {/* Bottom Left: Hexagon */}
-      <motion.div
-        initial={{ opacity: 0, x: -80 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, delay: 0.3 }}
-        className="absolute bottom-16 left-8 md:left-16 glass-panel p-4 border border-[#7DF9FF]/30 hidden sm:block animate-float pointer-events-none"
-        style={{ animationDelay: '2.5s' }}
-      >
-        <Hexagon className="w-8 h-8 text-[#7DF9FF]/60 stroke-[1.5]" />
-      </motion.div>
-
-      {/* Bottom Right: Code Glyph */}
-      <motion.div
-        initial={{ opacity: 0, x: 80 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, delay: 0.4 }}
-        className="absolute bottom-20 right-8 md:right-16 glass-panel p-4 border border-[#4C7CF0]/30 hidden sm:block animate-float pointer-events-none"
-        style={{ animationDelay: '3.2s' }}
-      >
-        <Code className="w-8 h-8 text-[#7DF9FF]/60" />
-      </motion.div>
-
-      {/* Section Content */}
-      <div className="max-w-4xl mx-auto text-center space-y-12 z-10">
-        {/* Glow Heading */}
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+      <div className="max-w-5xl mx-auto relative z-10">
+        {/* Section tag */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="glow-text font-black uppercase tracking-tight text-[12vw] sm:text-[10vw] md:text-[8rem] font-space leading-none"
+          transition={{ duration: 0.5 }}
+          className="section-tag mb-8 w-fit"
+          style={{ border: `2px solid ${ink}`, color: '#111111' }}
         >
-          About
-        </motion.h2>
+          👤 About Me
+        </motion.div>
 
-        {/* Character Reveal Paragraph */}
-        <div className="max-w-2xl mx-auto">
-          <AnimatedText
-            text={PORTFOLIO_DATA.bio}
-            className="text-lg sm:text-xl md:text-2xl font-light text-[#B8C4D9] leading-relaxed"
-          />
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+          {/* Left: Heading */}
+          <div className="lg:col-span-2">
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="font-poppins font-black leading-tight"
+              style={{
+                fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+                color: ink,
+              }}
+            >
+              Who am<br />
+              <span
+                style={{
+                  background: '#6FE8E0',
+                  padding: '2px 8px',
+                  border: `3px solid ${ink}`,
+                  borderRadius: '8px',
+                  display: 'inline-block',
+                  boxShadow: `4px 4px 0px ${shadowColor}`,
+                }}
+              >
+                I?
+              </span>
+            </motion.h2>
+
+            {/* Info chips */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="space-y-3 mt-8"
+            >
+              {[
+                { icon: <MapPin className="w-4 h-4" />, text: PORTFOLIO_DATA.location, color: '#FFD84D' },
+                { icon: <GraduationCap className="w-4 h-4" />, text: PORTFOLIO_DATA.degree, color: '#6FE8E0' },
+                { icon: <Briefcase className="w-4 h-4" />, text: 'Open to Full-Stack & AI Roles', color: '#A8F5A2' },
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  className="flex items-center gap-3 px-4 py-2.5 font-poppins font-semibold text-sm"
+                  style={{
+                    background: item.color,
+                    border: `2px solid ${ink}`,
+                    borderRadius: '8px',
+                    boxShadow: `3px 3px 0px ${shadowColor}`,
+                    color: '#111111',
+                  }}
+                >
+                  {item.icon}
+                  {item.text}
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Right: Bio + Button */}
+          <div className="lg:col-span-3 space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="p-6 sm:p-8"
+              style={{
+                background: bg,
+                border: `3px solid ${ink}`,
+                borderRadius: '12px',
+                boxShadow: `6px 6px 0px ${shadowColor}`,
+              }}
+            >
+              {/* Handwriting callout */}
+              <p
+                className="font-hand text-xl font-bold mb-4"
+                style={{ color: '#6FE8E0', WebkitTextStroke: `0.5px ${ink}` }}
+              >
+                "I turn messy data into shipped products ✨"
+              </p>
+              <p
+                className="font-poppins text-base leading-relaxed"
+                style={{ color: isDark ? '#CCCCCC' : '#444444' }}
+              >
+                {PORTFOLIO_DATA.bio}
+              </p>
+            </motion.div>
+
+            {/* Stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="grid grid-cols-2 gap-4"
+            >
+              {PORTFOLIO_DATA.stats.map((stat, i) => (
+                <div
+                  key={stat.label}
+                  className="p-4 text-center"
+                  style={{
+                    background: i % 2 === 0 ? '#FFD84D' : '#6FE8E0',
+                    border: `3px solid ${ink}`,
+                    borderRadius: '10px',
+                    boxShadow: `4px 4px 0px ${shadowColor}`,
+                  }}
+                >
+                  <p className="font-poppins font-black text-2xl" style={{ color: '#111111' }}>
+                    {stat.value}{stat.suffix}
+                  </p>
+                  <p className="font-poppins font-semibold text-xs mt-1" style={{ color: '#111111' }}>
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </motion.div>
+
+            <motion.button
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              onClick={onContactClick}
+              className="flex items-center gap-2 px-6 py-3 font-poppins font-bold text-sm btn-press"
+              style={{
+                background: '#FFD84D',
+                border: `3px solid ${ink}`,
+                borderRadius: '10px',
+                boxShadow: `6px 6px 0px ${shadowColor}`,
+                color: '#111111',
+              }}
+            >
+              Let's Build Something Together →
+            </motion.button>
+          </div>
         </div>
-
-        {/* Inline Stat Chips */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm text-gray-300 glass-panel p-4 border border-[#7DF9FF]/20 rounded-full max-w-xl mx-auto"
-        >
-          <span className="flex items-center gap-2 text-[#7DF9FF]">
-            <MapPin className="w-4 h-4 text-[#7DF9FF]" />
-            {PORTFOLIO_DATA.location}
-          </span>
-          <span className="hidden sm:inline text-gray-600">|</span>
-          <span className="flex items-center gap-2">
-            <GraduationCap className="w-4 h-4 text-[#4C7CF0]" />
-            {PORTFOLIO_DATA.degree}
-          </span>
-          <span className="hidden sm:inline text-gray-600">|</span>
-          <span className="flex items-center gap-2 text-emerald-400">
-            <Briefcase className="w-4 h-4 text-emerald-400" />
-            Open to Full-Stack & AI Roles
-          </span>
-        </motion.div>
-
-        {/* Contact Trigger Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="pt-6"
-        >
-          <ContactButton onClick={onContactClick}>
-            Get in Touch
-          </ContactButton>
-        </motion.div>
       </div>
     </section>
   );

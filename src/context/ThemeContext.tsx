@@ -1,37 +1,34 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type Theme = 'signal' | 'pulse' | 'ledger';
+export type Theme = 'light' | 'dark';
 
 interface ThemeContextType {
   theme: Theme;
   setTheme: (theme: Theme) => void;
+  isDark: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<Theme>('signal');
+  const [theme, setThemeState] = useState<Theme>('light');
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
     const root = document.documentElement;
-    root.classList.remove('dark', 'theme-pulse', 'theme-ledger');
-    
-    if (newTheme === 'pulse') {
-      root.classList.add('dark', 'theme-pulse');
-    } else if (newTheme === 'ledger') {
-      root.classList.add('theme-ledger');
+    if (newTheme === 'dark') {
+      root.classList.add('dark-mode');
     } else {
-      root.classList.add('dark');
+      root.classList.remove('dark-mode');
     }
   };
 
   useEffect(() => {
-    setTheme('signal');
+    setTheme('light');
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, isDark: theme === 'dark' }}>
       {children}
     </ThemeContext.Provider>
   );
