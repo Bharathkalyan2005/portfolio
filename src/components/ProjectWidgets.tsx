@@ -1,30 +1,32 @@
 import React, { useState } from 'react';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, PieChart, Pie, Cell, ScatterChart, Scatter, LineChart, Line, ZAxis } from 'recharts';
-import { Terminal, Cpu, Database, Sparkles, RefreshCw, CheckCircle, Sliders } from 'lucide-react';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, PieChart, Pie, Cell, ScatterChart, Scatter } from 'recharts';
+import { Cpu, Database, Sparkles, RefreshCw, CheckCircle, Sliders } from 'lucide-react';
 
-interface WidgetProps {
+export interface WidgetProps {
   type: 'ems' | 'salary' | 'netflix' | 'rag';
+  isDark?: boolean;
 }
 
-export const ProjectWidget: React.FC<WidgetProps> = ({ type }) => {
+export const ProjectWidget: React.FC<WidgetProps> = ({ type, isDark = false }) => {
   if (type === 'ems') {
-    return <EMSWidget />;
+    return <EMSWidget isDark={isDark} />;
   }
   if (type === 'salary') {
-    return <SalaryPredictorWidget />;
+    return <SalaryPredictorWidget isDark={isDark} />;
   }
   if (type === 'netflix') {
-    return <NetflixWidget />;
+    return <NetflixWidget isDark={isDark} />;
   }
   if (type === 'rag') {
-    return <RAGWidget />;
+    return <RAGWidget isDark={isDark} />;
   }
   return null;
 };
 
 // 1. Suci Home EMS Interactive Dashboard Widget
-const EMSWidget: React.FC = () => {
-  const [deptFilter, setDeptFilter] = useState<'All' | 'Engineering' | 'Operations' | 'Sales'>('All');
+const EMSWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
+  const ink = isDark ? '#FFFFFF' : '#111111';
+  const shadowColor = isDark ? '#FFFFFF' : '#111111';
 
   const data = [
     { department: 'Eng', active: 42, present: 40, leave: 2 },
@@ -34,48 +36,54 @@ const EMSWidget: React.FC = () => {
   ];
 
   return (
-    <div className="w-full bg-[#080B0F]/80 backdrop-blur border border-[#7DF9FF]/20 rounded-2xl p-4 sm:p-5 font-mono text-xs text-gray-300">
-      {/* Code Editor Header */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+    <div
+      className="w-full p-4 font-poppins text-xs"
+      style={{
+        background: isDark ? '#1A1A1A' : '#F9F9F9',
+        border: `3px solid ${ink}`,
+        borderRadius: '10px',
+        boxShadow: `4px 4px 0px ${shadowColor}`,
+        color: ink,
+      }}
+    >
+      <div className="flex items-center justify-between border-b pb-3 mb-4" style={{ borderColor: isDark ? '#333' : '#DDD' }}>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-red-500/80" />
-          <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-          <div className="w-3 h-3 rounded-full bg-green-500/80" />
-          <span className="text-gray-400 text-[11px] ml-2">suci_ems_dashboard.tsx</span>
+          <div className="w-3 h-3 rounded-full bg-red-500" />
+          <div className="w-3 h-3 rounded-full bg-yellow-500" />
+          <div className="w-3 h-3 rounded-full bg-green-500" />
+          <span className="font-bold text-[11px]">suci_ems_dashboard.tsx</span>
         </div>
-        <div className="flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-md text-[10px]">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>PostgreSQL Connected</span>
+        <div className="flex items-center gap-1.5 px-2 py-0.5 font-bold text-[10px]" style={{ background: '#A8F5A2', border: `1px solid ${ink}`, borderRadius: '4px', color: '#111111' }}>
+          <span className="w-2 h-2 rounded-full bg-green-700 animate-pulse" />
+          <span>PostgreSQL Live</span>
         </div>
       </div>
 
-      {/* Interactive Controls & Metrics */}
       <div className="grid grid-cols-3 gap-2 mb-4 text-center">
-        <div className="bg-white/5 p-2 rounded-lg border border-white/5">
-          <p className="text-gray-400 text-[10px]">Total Staff</p>
-          <p className="text-sm font-bold text-white">117</p>
+        <div className="p-2 font-bold" style={{ background: isDark ? '#252525' : '#FFF', border: `2px solid ${ink}`, borderRadius: '6px' }}>
+          <p className="text-[10px] opacity-70">Total Staff</p>
+          <p className="text-sm font-black">117</p>
         </div>
-        <div className="bg-[#7DF9FF]/10 p-2 rounded-lg border border-[#7DF9FF]/30">
-          <p className="text-[#7DF9FF] text-[10px]">Present Today</p>
-          <p className="text-sm font-bold text-[#7DF9FF]">110 (94%)</p>
+        <div className="p-2 font-bold" style={{ background: '#6FE8E0', border: `2px solid ${ink}`, borderRadius: '6px', color: '#111111' }}>
+          <p className="text-[10px] opacity-80">Present</p>
+          <p className="text-sm font-black">110 (94%)</p>
         </div>
-        <div className="bg-white/5 p-2 rounded-lg border border-white/5">
-          <p className="text-gray-400 text-[10px]">On Leave</p>
-          <p className="text-sm font-bold text-amber-400">7</p>
+        <div className="p-2 font-bold" style={{ background: '#FFD84D', border: `2px solid ${ink}`, borderRadius: '6px', color: '#111111' }}>
+          <p className="text-[10px] opacity-80">On Leave</p>
+          <p className="text-sm font-black">7</p>
         </div>
       </div>
 
-      {/* Bar Chart */}
-      <div className="h-40 w-full pt-2">
+      <div className="h-36 w-full pt-1">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data}>
-            <XAxis dataKey="department" stroke="#6B7280" fontSize={10} tickLine={false} />
-            <YAxis stroke="#6B7280" fontSize={10} tickLine={false} />
+            <XAxis dataKey="department" stroke={ink} fontSize={10} tickLine={false} />
+            <YAxis stroke={ink} fontSize={10} tickLine={false} />
             <Tooltip
-              contentStyle={{ background: '#0D1218', border: '1px solid #7DF9FF33', borderRadius: '8px', fontSize: '11px' }}
+              contentStyle={{ background: isDark ? '#111' : '#FFF', border: `2px solid ${ink}`, borderRadius: '6px', fontSize: '11px', color: ink }}
             />
-            <Bar dataKey="present" fill="#7DF9FF" radius={[4, 4, 0, 0]} name="Present" />
-            <Bar dataKey="leave" fill="#F59E0B" radius={[4, 4, 0, 0]} name="Leave" />
+            <Bar dataKey="present" fill="#6FE8E0" radius={[4, 4, 0, 0]} name="Present" />
+            <Bar dataKey="leave" fill="#FFD84D" radius={[4, 4, 0, 0]} name="Leave" />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -84,14 +92,16 @@ const EMSWidget: React.FC = () => {
 };
 
 // 2. Interactive AI Salary Predictor ML Simulator Widget
-const SalaryPredictorWidget: React.FC = () => {
+const SalaryPredictorWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
+  const ink = isDark ? '#FFFFFF' : '#111111';
+  const shadowColor = isDark ? '#FFFFFF' : '#111111';
+
   const [expYears, setExpYears] = useState<number>(3.5);
   const [role, setRole] = useState<'Junior' | 'Mid' | 'Senior'>('Mid');
 
   const baseSalary = role === 'Junior' ? 4.5 : role === 'Mid' ? 8.5 : 14;
   const calculatedSalary = (baseSalary + expYears * 1.85).toFixed(2);
 
-  // Scatter plot data with regression line
   const scatterData = [
     { years: 1, salary: 5.2 },
     { years: 2, salary: 7.1 },
@@ -102,31 +112,43 @@ const SalaryPredictorWidget: React.FC = () => {
   ];
 
   return (
-    <div className="w-full bg-[#080B0F]/80 backdrop-blur border border-[#C471ED]/30 rounded-2xl p-4 sm:p-5 font-mono text-xs text-gray-300 space-y-3">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+    <div
+      className="w-full p-4 font-poppins text-xs space-y-3"
+      style={{
+        background: isDark ? '#1A1A1A' : '#F9F9F9',
+        border: `3px solid ${ink}`,
+        borderRadius: '10px',
+        boxShadow: `4px 4px 0px ${shadowColor}`,
+        color: ink,
+      }}
+    >
+      <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: isDark ? '#333' : '#DDD' }}>
         <div className="flex items-center gap-2">
-          <Cpu className="w-4 h-4 text-[#C471ED]" />
-          <span className="text-white font-semibold text-xs">ML Inference Engine (Scikit-Learn)</span>
+          <Cpu className="w-4 h-4" style={{ color: '#6FE8E0' }} />
+          <span className="font-bold text-xs">ML Inference Engine</span>
         </div>
-        <span className="bg-[#C471ED]/20 text-[#C471ED] text-[10px] px-2 py-0.5 rounded border border-[#C471ED]/40">
+        <span className="font-bold text-[10px] px-2 py-0.5" style={{ background: '#FFD84D', border: `1.5px solid ${ink}`, borderRadius: '4px', color: '#111111' }}>
           R² = 0.894
         </span>
       </div>
 
-      {/* Interactive Controls */}
-      <div className="space-y-2 bg-white/5 p-3 rounded-xl border border-white/5">
+      <div className="space-y-2 p-2.5 rounded-lg" style={{ background: isDark ? '#252525' : '#FFF', border: `2px solid ${ink}` }}>
         <div className="flex items-center justify-between">
-          <label className="text-gray-300 text-[11px] flex items-center gap-1.5">
-            <Sliders className="w-3.5 h-3.5 text-[#FF6B9D]" /> Experience: <span className="text-white font-bold">{expYears} Yrs</span>
+          <label className="text-[11px] font-bold flex items-center gap-1.5">
+            <Sliders className="w-3.5 h-3.5" style={{ color: '#6FE8E0' }} /> Exp: <span className="font-black">{expYears} Yrs</span>
           </label>
           <div className="flex gap-1 text-[10px]">
             {(['Junior', 'Mid', 'Senior'] as const).map((r) => (
               <button
                 key={r}
                 onClick={() => setRole(r)}
-                className={`px-2 py-0.5 rounded transition ${
-                  role === r ? 'bg-[#FF6B9D] text-white' : 'bg-white/10 text-gray-400 hover:text-white'
-                }`}
+                className="px-2 py-0.5 font-bold transition"
+                style={{
+                  background: role === r ? '#6FE8E0' : (isDark ? '#333' : '#EEE'),
+                  border: `1.5px solid ${ink}`,
+                  borderRadius: '4px',
+                  color: '#111111',
+                }}
               >
                 {r}
               </button>
@@ -141,27 +163,25 @@ const SalaryPredictorWidget: React.FC = () => {
           step="0.5"
           value={expYears}
           onChange={(e) => setExpYears(parseFloat(e.target.value))}
-          className="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[#FF6B9D]"
+          className="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer accent-[#6FE8E0]"
         />
       </div>
 
-      {/* Result Display */}
-      <div className="p-3 rounded-xl bg-gradient-to-r from-[#FF6B9D]/20 via-[#C471ED]/20 to-[#12D8FA]/20 border border-[#C471ED]/40 flex items-center justify-between">
+      <div className="p-3 font-bold flex items-center justify-between" style={{ background: '#FFD84D', border: `2px solid ${ink}`, borderRadius: '8px', color: '#111111' }}>
         <div>
-          <p className="text-[10px] text-gray-300 uppercase tracking-wider">Predicted Compensation</p>
-          <p className="text-lg font-bold text-white">₹{calculatedSalary} LPA</p>
+          <p className="text-[10px] uppercase font-bold">Predicted Compensation</p>
+          <p className="text-base font-black">₹{calculatedSalary} LPA</p>
         </div>
-        <Sparkles className="w-5 h-5 text-[#12D8FA] animate-pulse" />
+        <Sparkles className="w-5 h-5 animate-pulse" />
       </div>
 
-      {/* Regression Curve */}
-      <div className="h-28 w-full pt-1">
+      <div className="h-24 w-full pt-1">
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart>
-            <XAxis dataKey="years" stroke="#6B7280" fontSize={10} unit="y" />
-            <YAxis dataKey="salary" stroke="#6B7280" fontSize={10} unit="L" />
-            <Tooltip contentStyle={{ background: '#0D1218', border: '1px solid #C471ED' }} />
-            <Scatter data={scatterData} fill="#12D8FA" />
+            <XAxis dataKey="years" stroke={ink} fontSize={10} unit="y" />
+            <YAxis dataKey="salary" stroke={ink} fontSize={10} unit="L" />
+            <Tooltip contentStyle={{ background: isDark ? '#111' : '#FFF', border: `2px solid ${ink}`, borderRadius: '6px', color: ink }} />
+            <Scatter data={scatterData} fill="#6FE8E0" />
           </ScatterChart>
         </ResponsiveContainer>
       </div>
@@ -170,23 +190,35 @@ const SalaryPredictorWidget: React.FC = () => {
 };
 
 // 3. Netflix Analytics & Genre Distribution Donut Widget
-const NetflixWidget: React.FC = () => {
+const NetflixWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
+  const ink = isDark ? '#FFFFFF' : '#111111';
+  const shadowColor = isDark ? '#FFFFFF' : '#111111';
+
   const genreData = [
-    { name: 'Dramas', value: 38, color: '#E50914' },
-    { name: 'Comedies', value: 25, color: '#F59E0B' },
-    { name: 'Action', value: 18, color: '#3B82F6' },
-    { name: 'Documentaries', value: 12, color: '#10B981' },
-    { name: 'Sci-Fi', value: 7, color: '#8B5CF6' },
+    { name: 'Dramas', value: 38, color: '#FFD84D' },
+    { name: 'Comedies', value: 25, color: '#6FE8E0' },
+    { name: 'Action', value: 18, color: '#FFB3D1' },
+    { name: 'Documentaries', value: 12, color: '#A8F5A2' },
+    { name: 'Sci-Fi', value: 7, color: '#D2B4DE' },
   ];
 
   return (
-    <div className="w-full bg-[#080B0F]/80 backdrop-blur border border-red-500/20 rounded-2xl p-4 sm:p-5 font-mono text-xs text-gray-300">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
-        <div className="flex items-center gap-2">
+    <div
+      className="w-full p-4 font-poppins text-xs"
+      style={{
+        background: isDark ? '#1A1A1A' : '#F9F9F9',
+        border: `3px solid ${ink}`,
+        borderRadius: '10px',
+        boxShadow: `4px 4px 0px ${shadowColor}`,
+        color: ink,
+      }}
+    >
+      <div className="flex items-center justify-between border-b pb-2 mb-3" style={{ borderColor: isDark ? '#333' : '#DDD' }}>
+        <div className="flex items-center gap-2 font-bold">
           <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping" />
-          <span className="text-white font-bold text-xs">Power BI Catalog Analytics</span>
+          <span>Power BI Catalog Analytics</span>
         </div>
-        <span className="text-gray-400 text-[10px]">8,807 Titles Indexed</span>
+        <span className="text-[10px] font-semibold opacity-70">8,807 Titles</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
@@ -197,28 +229,30 @@ const NetflixWidget: React.FC = () => {
                 data={genreData}
                 cx="50%"
                 cy="50%"
-                innerRadius={30}
-                outerRadius={50}
+                innerRadius={28}
+                outerRadius={48}
                 paddingAngle={4}
                 dataKey="value"
+                stroke={ink}
+                strokeWidth={1.5}
               >
                 {genreData.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.color} />
                 ))}
               </Pie>
-              <Tooltip contentStyle={{ background: '#0D1218', border: '1px solid #E50914' }} />
+              <Tooltip contentStyle={{ background: isDark ? '#111' : '#FFF', border: `2px solid ${ink}`, borderRadius: '6px', color: ink }} />
             </PieChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="space-y-1.5 text-[10px]">
+        <div className="space-y-1.5 text-[10px] font-bold">
           {genreData.map((g) => (
             <div key={g.name} className="flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: g.color }} />
+                <span className="w-2.5 h-2.5 rounded-sm border" style={{ backgroundColor: g.color, borderColor: ink }} />
                 {g.name}
               </span>
-              <span className="font-bold text-white">{g.value}%</span>
+              <span>{g.value}%</span>
             </div>
           ))}
         </div>
@@ -228,56 +262,71 @@ const NetflixWidget: React.FC = () => {
 };
 
 // 4. RAG Document Summarization Pipeline Widget
-const RAGWidget: React.FC = () => {
+const RAGWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
+  const ink = isDark ? '#FFFFFF' : '#111111';
+  const shadowColor = isDark ? '#FFFFFF' : '#111111';
+
   const [step, setStep] = useState<number>(2);
 
   const steps = [
-    { title: '1. Chunk & Embed', desc: 'ADA-002 Vector Embedding' },
-    { title: '2. Vector Search', desc: 'Cosine Similarity Index' },
-    { title: '3. LLM Synthesis', desc: 'Firebase Stream Summary' },
+    { title: '1. Chunk & Embed', desc: 'Vector Embedding' },
+    { title: '2. Vector Search', desc: 'Cosine Index' },
+    { title: '3. LLM Synthesis', desc: 'Summary Stream' },
   ];
 
   return (
-    <div className="w-full bg-[#080B0F]/80 backdrop-blur border border-[#7DF9FF]/20 rounded-2xl p-4 sm:p-5 font-mono text-xs text-gray-300 space-y-3">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2">
-          <Database className="w-4 h-4 text-[#7DF9FF]" />
-          <span className="text-white font-semibold text-xs">LangChain Vector Pipeline</span>
+    <div
+      className="w-full p-4 font-poppins text-xs space-y-3"
+      style={{
+        background: isDark ? '#1A1A1A' : '#F9F9F9',
+        border: `3px solid ${ink}`,
+        borderRadius: '10px',
+        boxShadow: `4px 4px 0px ${shadowColor}`,
+        color: ink,
+      }}
+    >
+      <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: isDark ? '#333' : '#DDD' }}>
+        <div className="flex items-center gap-2 font-bold">
+          <Database className="w-4 h-4" style={{ color: '#6FE8E0' }} />
+          <span>LangChain Vector Pipeline</span>
         </div>
         <button
           onClick={() => setStep((s) => (s % 3) + 1)}
-          className="flex items-center gap-1 text-[10px] bg-white/5 hover:bg-white/10 px-2 py-1 rounded text-[#7DF9FF]"
+          className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 btn-press"
+          style={{ background: '#FFD84D', border: `1.5px solid ${ink}`, borderRadius: '4px', color: '#111111' }}
         >
-          <RefreshCw className="w-3 h-3" /> Step Pipeline
+          <RefreshCw className="w-3 h-3" /> Step
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 text-center">
+      <div className="grid grid-cols-3 gap-2 text-center font-bold">
         {steps.map((s, idx) => {
           const isActive = step === idx + 1;
           return (
             <div
               key={idx}
-              className={`p-2.5 rounded-xl border transition-all duration-300 ${
-                isActive
-                  ? 'bg-[#7DF9FF]/15 border-[#7DF9FF] text-white shadow-[0_0_12px_rgba(125,249,255,0.3)]'
-                  : 'bg-white/5 border-white/5 text-gray-400'
-              }`}
+              className="p-2 rounded-lg transition-all"
+              style={{
+                background: isActive ? '#6FE8E0' : (isDark ? '#252525' : '#FFF'),
+                border: `2px solid ${ink}`,
+                color: '#111111',
+                boxShadow: isActive ? `3px 3px 0px ${shadowColor}` : 'none',
+              }}
             >
-              <p className="font-bold text-[11px]">{s.title}</p>
-              <p className="text-[9px] mt-0.5 opacity-80">{s.desc}</p>
+              <p className="text-[10px] font-black">{s.title}</p>
+              <p className="text-[8px] opacity-80">{s.desc}</p>
             </div>
           );
         })}
       </div>
 
-      <div className="p-3 bg-white/5 rounded-xl border border-white/5 text-[11px] space-y-1">
-        <div className="flex items-center gap-2 text-emerald-400">
-          <CheckCircle className="w-3.5 h-3.5" />
-          <span>Status: Query "Key takeaways from PDF" evaluated in 142ms</span>
+      <div className="p-2.5 rounded-lg text-[10px] font-bold space-y-1" style={{ background: '#A8F5A2', border: `2px solid ${ink}`, color: '#111111' }}>
+        <div className="flex items-center gap-1.5">
+          <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+          <span>Query evaluated in 142ms</span>
         </div>
-        <p className="text-gray-400 text-[10px]">
-          Vector store returned top-3 context matches with cosine score &gt; 0.88.
+        <p className="text-[9px] opacity-80 font-normal">
+          Top-3 context matches retrieved with cosine score &gt; 0.88.
         </p>
       </div>
     </div>
