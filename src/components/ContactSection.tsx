@@ -176,8 +176,17 @@ export const ContactSection: React.FC = () => {
         </motion.form>
 
         {/* Footer Copyright */}
-        <div className="pt-16 border-t border-white/5 text-xs font-mono text-gray-500">
-          © {new Date().getFullYear()} Chapala Bharath Kalyan. Built with React, TypeScript & Tailwind CSS.
+        <div className="pt-16 border-t border-white/5 text-xs font-mono text-gray-500 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+          <span>© {new Date().getFullYear()} Chapala Bharath Kalyan. Built with React, TypeScript & Tailwind CSS.</span>
+          <span className="hidden sm:inline">·</span>
+          <a
+            href={PORTFOLIO_DATA.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#7DF9FF]/80 hover:text-[#7DF9FF] underline transition"
+          >
+            github.com/Bharathkalyan2005
+          </a>
         </div>
       </div>
     </section>

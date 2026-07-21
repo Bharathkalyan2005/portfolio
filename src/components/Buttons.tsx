@@ -63,24 +63,43 @@ export const GhostButton: React.FC<ButtonProps> = ({ children, icon = true, clas
   );
 };
 
-export const LiveProjectButton: React.FC<ButtonProps> = ({ children, className = "", ...props }) => {
+interface LiveProjectButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  children: React.ReactNode;
+  href?: string;
+}
+
+export const LiveProjectButton: React.FC<LiveProjectButtonProps> = ({ children, href, className = "", ...props }) => {
   const { theme } = useTheme();
 
-  let themeStyles = "border border-[#7DF9FF]/30 text-[#7DF9FF] hover:bg-[#7DF9FF]/15";
+  let themeStyles = "border border-[#7DF9FF]/30 text-[#7DF9FF] hover:bg-[#7DF9FF]/15 hover:border-[#7DF9FF]";
 
   if (theme === 'pulse') {
-    themeStyles = "border border-[#FF6B9D]/30 text-[#FF6B9D] hover:bg-[#FF6B9D]/15";
+    themeStyles = "border border-[#FF6B9D]/30 text-[#FF6B9D] hover:bg-[#FF6B9D]/15 hover:border-[#FF6B9D]";
   } else if (theme === 'ledger') {
     themeStyles = "border border-[#B14B2C] text-[#B14B2C] hover:bg-[#B14B2C] hover:text-white";
   }
 
+  if (href) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-mono font-semibold transition-all duration-200 ${themeStyles} ${className}`}
+      >
+        <span>{children}</span>
+        <ExternalLink className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </a>
+    );
+  }
+
   return (
     <button
-      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-mono font-semibold transition-all duration-200 ${themeStyles} ${className}`}
+      className={`group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-mono font-semibold transition-all duration-200 ${themeStyles} ${className}`}
       {...props}
     >
       <span>{children}</span>
-      <ExternalLink className="w-3.5 h-3.5" />
+      <ExternalLink className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </button>
   );
 };

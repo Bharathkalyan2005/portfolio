@@ -35,7 +35,7 @@ export const PORTFOLIO_DATA = {
   degree: "B.Tech CSE (AI & ML) '27",
   cgpa: "70%",
   email: "chbharathkalyan666@gmail.com",
-  github: "https://github.com",
+  github: "https://github.com/Bharathkalyan2005",
   linkedin: "https://linkedin.com",
   
   bio: "I'm a Computer Science undergraduate specializing in AI & ML, with hands-on experience across Python, SQL, Power BI, and React.js. I like turning ambiguous business problems into clean dashboards, trained models, and working applications — and I pick up new tools fast when the problem demands it.",
@@ -129,6 +129,7 @@ export const PORTFOLIO_DATA = {
         "Role-based access control (Admin & Employee views)",
         "Integrated SQL backend with sub-second queries"
       ],
+      demoUrl: "https://sparkclean-orcin.vercel.app/",
       type: "ems"
     },
     {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { ThemeToggle } from './ThemeToggle';
-import { FileText, Sparkles } from 'lucide-react';
+import { FileText, Sparkles, Github } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -45,9 +45,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           ))}
         </nav>
 
-        {/* Right Actions: Theme Toggle + Resume Button */}
+        {/* Right Actions: Theme Toggle + GitHub Link + Resume Button */}
         <div className="flex items-center gap-3 sm:gap-4">
           <ThemeToggle />
+
+          <a
+            href={PORTFOLIO_DATA.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2 rounded-full glass-panel border border-white/10 text-gray-300 hover:text-[#7DF9FF] hover:border-[#7DF9FF]/40 hover:bg-[#7DF9FF]/10 transition-all duration-200"
+            title="GitHub Profile"
+            aria-label="GitHub Profile"
+          >
+            <Github className="w-4 h-4" />
+          </a>
 
           <button
             onClick={onOpenResume}

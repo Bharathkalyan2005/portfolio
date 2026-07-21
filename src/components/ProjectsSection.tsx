@@ -93,9 +93,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, total, progre
           </div>
 
           <div className="flex items-center gap-3">
-            <LiveProjectButton>
-              View Spec
-            </LiveProjectButton>
+            {project.demoUrl ? (
+              <LiveProjectButton href={project.demoUrl}>
+                Live Project
+              </LiveProjectButton>
+            ) : (
+              <LiveProjectButton>
+                View Spec
+              </LiveProjectButton>
+            )}
           </div>
         </div>
 
