@@ -3,56 +3,139 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-black text-slate-100 font-sans;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  :root {
+    --bg-primary: #0A0E12;
+    --bg-secondary: #0D1218;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B8C4D9;
+    --accent-cyan: #7DF9FF;
+    --accent-blue: #4C7CF0;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
+  html.theme-pulse {
+    --bg-primary: #08090C;
+    --bg-secondary: #101218;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A8ACB8;
+    --accent-cyan: #12D8FA;
+    --accent-blue: #C471ED;
+    --font-heading: 'Sora', sans-serif;
+    --font-body: 'Sora', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
   }
-  ::-webkit-scrollbar-track {
-    background: #000000;
+
+  html.theme-ledger {
+    --bg-primary: #F7F5F0;
+    --bg-secondary: #EFEBE2;
+    --text-primary: #1C1B19;
+    --text-secondary: #4A4843;
+    --accent-cyan: #B14B2C;
+    --accent-blue: #B14B2C;
+    --font-heading: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'Inter', sans-serif;
   }
-  ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 3px;
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #38bdf8;
+
+  html, body, #root {
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: clip;
+    scroll-behavior: smooth;
   }
+}
+
+/* Custom Utilities */
+
+/* Prompt 1: Signal styles */
+.glow-text {
+  background: linear-gradient(180deg, #7DF9FF 0%, #4C7CF0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .glass-panel {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(56, 189, 248, 0.18);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border: 1px solid rgba(125, 249, 255, 0.15);
+  border-radius: 24px;
 }
 
-.glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(15, 23, 42, 0.8) 100%);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Prompt 3: Pulse styles */
+.gradient-text {
+  background: linear-gradient(100deg, #FF6B9D 0%, #C471ED 45%, #12D8FA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.glass-card:hover {
-  border-color: rgba(56, 189, 248, 0.5);
-  box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+.gradient-border {
+  position: relative;
+  border-radius: 28px;
+  background: #101218;
 }
 
-.neural-glow-text {
-  text-shadow: 0 0 10px rgba(56, 189, 248, 0.7), 0 0 20px rgba(37, 99, 235, 0.5);
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 29.5px;
+  background: linear-gradient(100deg, rgba(255,107,157,0.5) 0%, rgba(196,113,237,0.5) 50%, rgba(18,216,250,0.5) 100%);
+  z-index: -1;
+  transition: opacity 0.3s ease;
 }
 
-.neural-glow-box {
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.35), inset 0 0 15px rgba(37, 99, 235, 0.2);
+.card-dark {
+  background: #101218;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* Light mode overrides */
-html:not(.dark) body {
-  background-color: #090d16;
-  color: #e2e8f0;
+/* Prompt 2: Ledger styles */
+.rule {
+  border-bottom: 1px solid rgba(28, 27, 25, 0.15);
+}
+
+.kicker {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #B14B2C;
+}
+
+/* Grid-dot background overlay */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(125, 249, 255, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html.theme-ledger .bg-grid-pattern {
+  background-image: radial-gradient(rgba(28, 27, 25, 0.08) 1px, transparent 1px);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(125, 249, 255, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 249, 255, 0.4);
 }

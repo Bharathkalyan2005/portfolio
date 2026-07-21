@@ -4,38 +4,55 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: '#000000',
-        space: '#0F172A',
-        synapse: {
-          blue: '#2563EB',
-          cyan: '#38BDF8',
-          purple: '#A855F7',
-          teal: '#14B8A6',
-          gold: '#F59E0B'
+        signal: {
+          bg: '#0A0E12',
+          surface: '#0D1218',
+          cyan: '#7DF9FF',
+          blue: '#4C7CF0',
+          text: '#B8C4D9',
+        },
+        pulse: {
+          bg: '#08090C',
+          card: '#101218',
+          pink: '#FF6B9D',
+          purple: '#C471ED',
+          cyan: '#12D8FA',
+          text: '#A8ACB8',
+        },
+        ledger: {
+          bg: '#F7F5F0',
+          ink: '#1C1B19',
+          terracotta: '#B14B2C',
+          hoverBg: '#EFEBE2',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        heading: ['Poppins', 'sans-serif'],
-        mono: ['Fira Code', 'monospace']
+        space: ['"Space Grotesk"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+        sora: ['"Sora"', 'sans-serif'],
+        fraunces: ['"Fraunces"', 'serif'],
+        inter: ['"Inter"', 'sans-serif'],
       },
       animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'glow-pulse': 'glow 3s ease-in-out infinite alternate',
+        'marquee': 'marquee 25s linear infinite',
         'float': 'float 6s ease-in-out infinite',
+        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
       },
       keyframes: {
-        glow: {
-          '0%': { boxShadow: '0 0 15px rgba(56, 189, 248, 0.3)' },
-          '100%': { boxShadow: '0 0 35px rgba(56, 189, 248, 0.8), 0 0 50px rgba(37, 99, 235, 0.5)' }
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-33.333%)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' }
+          '50%': { transform: 'translateY(-12px)' },
+        },
+        'pulse-glow': {
+          '0%, 100%': { opacity: '0.15' },
+          '50%': { opacity: '0.3' },
         }
       }
     },

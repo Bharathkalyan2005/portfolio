@@ -1,39 +1,35 @@
-# 🧠 The Neural Architect — 3D Interactive Portfolio
+# Chapala Bharath Kalyan — Personal Portfolio Website
 
-> **CHAPALA BHARATH KALYAN** — Software Engineer | Full Stack Developer | AI & ML Engineer | Data Analyst
+A personal portfolio landing page for **Chapala Bharath Kalyan** — Software Engineer & AI/Data Builder specializing in Full-Stack Development, AI/ML, and Data Analytics.
 
-A cutting-edge, 3D interactive portfolio built as a procedurally generated WebGL neural network world. Users navigate by scrolling, flying through spatial "neural clusters", interacting with floating 3D holographic cards, skill constellations, and spatial audio synthesis.
+Built with **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Recharts**.
 
----
+## Features
 
-## 🚀 Tech Stack
+- **Flagship "Signal" Dark Glassmorphic Theme**: Dark navy background (`#0A0E12`), Space Grotesk & JetBrains Mono typography, glowing gradient headers, and glassmorphism panels.
+- **Multi-Theme Toggle**: Live theme switching between **Signal** (Dark Glass), **Pulse** (Neon Data-Viz), and **Ledger** (Editorial Light).
+- **Interactive Project Widgets**:
+  - Suci Home Employee Management System (Attendance Analytics)
+  - AI Salary Prediction System (Live Interactive ML Slider & Regression Plot)
+  - Netflix Recommendation & Analytics Dashboard (Genre Donut Chart)
+  - RAG Document Summarization System (Vector Pipeline Diagram)
+- **Interactive Features**: Sticky project cards, character-by-character scroll text reveal, glowing experience timeline, skill radar chart, resume preview/print modal, and direct contact form.
 
-- **Framework**: React 19 + TypeScript + Vite
-- **3D Graphics Engine**: Three.js + React Three Fiber (`@react-three/fiber`) + Drei (`@react-three/drei`)
-- **Styling**: Tailwind CSS + Custom Glassmorphism
-- **Audio Engine**: Web Audio API Spatial Synthesizer
-- **Icons & Animations**: Lucide React + Framer Motion + Canvas Utilities
+## Tech Stack
 
----
+- **Framework**: Vite + React 18 + TypeScript
+- **Styling**: Tailwind CSS + Custom CSS Variables & Animations
+- **Icons**: Lucide React
+- **Data Visualization**: Recharts
+- **Animations**: Framer Motion & Canvas Confetti
 
-## 🌍 The 3D World Structure
-
-1. **01. The Central Cortex**: 3D rotating name mesh with orbiting role satellites & particle sparkles.
-2. **02. The Memory Core**: Holographic bio glass cube & interactive double-helix DNA code structure.
-3. **03. The Synaptic Path**: 3D career timeline pathway with interactive job nodes.
-4. **04. The Skills Galaxy**: 3D rotating skill constellations with star connection lines & level tooltips.
-5. **05. The Holographic Gallery**: 3D project cards spotlighting **Suci Home EMS**.
-6. **06. The Trophy Vault**: Verified certifications archive floating in a 3D spiral formation.
-7. **07. The GitHub Data Stream**: 3D contribution skyline bar chart & top language rings.
-8. **08. The Transmission Hub**: Sci-fi contact terminal sphere & orbiting social links.
-
----
-
-## 🛠️ Local Setup
+## Getting Started Locally
 
 ```bash
-# Clone repository
+# Clone the repository
 git clone https://github.com/Bharathkalyan2005/portfolio.git
+
+# Navigate into directory
 cd portfolio
 
 # Install dependencies
@@ -41,7 +37,4 @@ npm install
 
 # Run dev server
 npm run dev
-
-# Build for production
-npm run build
 ```
