@@ -2,13 +2,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
-import { Briefcase, Calendar, CheckCircle2 } from 'lucide-react';
+import { Award, Calendar, CheckCircle2 } from 'lucide-react';
 
 const categoryColors: Record<string, string> = {
   Dev: '#6FE8E0',
   Ops: '#FFD84D',
   AI: '#A8F5A2',
-  Analytics: '#FFB3D1',
 };
 
 export const ExperienceSection: React.FC = () => {
@@ -61,7 +60,7 @@ export const ExperienceSection: React.FC = () => {
           >
             AI
           </span>{' '}
-          · Analytics
+          · Operations
         </motion.h2>
 
         {/* Timeline */}
@@ -172,6 +171,80 @@ export const ExperienceSection: React.FC = () => {
             })}
           </div>
         </div>
+
+        {/* Certifications */}
+        {PORTFOLIO_DATA.certifications.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.6 }}
+            className="mt-16"
+          >
+            <h3
+              className="font-poppins font-black text-2xl mb-6 flex items-center gap-3"
+              style={{ color: ink }}
+            >
+              <span
+                className="w-9 h-9 flex items-center justify-center"
+                style={{
+                  background: '#FFB3D1',
+                  border: `2px solid ${ink}`,
+                  borderRadius: '8px',
+                  boxShadow: `3px 3px 0px ${shadowColor}`,
+                  color: '#111111',
+                }}
+              >
+                <Award className="w-5 h-5" />
+              </span>
+              Certifications
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {PORTFOLIO_DATA.certifications.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="p-5 flex items-start justify-between gap-4"
+                  style={{
+                    background: bg,
+                    border: `3px solid ${ink}`,
+                    borderRadius: '12px',
+                    boxShadow: `5px 5px 0px ${shadowColor}`,
+                  }}
+                >
+                  <div>
+                    <p
+                      className="font-poppins font-black text-base"
+                      style={{ color: ink }}
+                    >
+                      {cert.title}
+                    </p>
+                    <p
+                      className="font-poppins font-semibold text-xs mt-1"
+                      style={{ color: isDark ? '#CCCCCC' : '#555555' }}
+                    >
+                      {cert.issuer}
+                    </p>
+                  </div>
+                  {cert.date && (
+                    <span
+                      className="shrink-0 px-2.5 py-1 font-poppins font-bold text-xs"
+                      style={{
+                        background: '#FFB3D1',
+                        border: `2px solid ${ink}`,
+                        borderRadius: '6px',
+                        boxShadow: `2px 2px 0px ${shadowColor}`,
+                        color: '#111111',
+                      }}
+                    >
+                      {cert.date}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -8,11 +8,8 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ContactSection } from './components/ContactSection';
-import { ResumeModal } from './components/ResumeModal';
 
 export const AppContent: React.FC = () => {
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
-
   const handleScrollToContact = () => {
     const el = document.getElementById('contact');
     if (el) {
@@ -23,7 +20,7 @@ export const AppContent: React.FC = () => {
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
       {/* Top Navbar */}
-      <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+      <Navbar />
 
       {/* Main Sections */}
       <main>
@@ -35,9 +32,6 @@ export const AppContent: React.FC = () => {
         <SkillsSection />
         <ContactSection />
       </main>
-
-      {/* Resume Modal */}
-      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </div>
   );
 };

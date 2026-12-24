@@ -83,7 +83,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
               {[
                 { icon: <MapPin className="w-4 h-4" />, text: PORTFOLIO_DATA.location, color: '#FFD84D' },
                 { icon: <GraduationCap className="w-4 h-4" />, text: PORTFOLIO_DATA.degree, color: '#6FE8E0' },
-                { icon: <Briefcase className="w-4 h-4" />, text: 'Open to Full-Stack & AI Roles', color: '#A8F5A2' },
+                { icon: <Briefcase className="w-4 h-4" />, text: PORTFOLIO_DATA.availability, color: '#A8F5A2' },
               ].map((item, i) => (
                 <div
                   key={i}
@@ -139,7 +139,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="grid grid-cols-2 gap-4"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4"
             >
               {PORTFOLIO_DATA.stats.map((stat, i) => (
                 <div

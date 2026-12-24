@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import {
-  Code2, Database, Atom, FileCode, Server, BarChart3, Table, Brain, Layout, GitBranch, Layers, Flame, Globe, Terminal
+  Code2, Database, Atom, FileCode, FileCode2, Server, BarChart3, Table, Brain, Layout, GitBranch, Layers, Globe, Terminal, Zap, Sparkles, Search
 } from 'lucide-react';
 
 export const MarqueeSection: React.FC = () => {
@@ -19,6 +19,7 @@ export const MarqueeSection: React.FC = () => {
       case 'Database': return <Database className={size} />;
       case 'Atom': return <Atom className={size} />;
       case 'FileCode': return <FileCode className={size} />;
+      case 'FileCode2': return <FileCode2 className={size} />;
       case 'Server': return <Server className={size} />;
       case 'BarChart3': return <BarChart3 className={size} />;
       case 'Table': return <Table className={size} />;
@@ -26,7 +27,9 @@ export const MarqueeSection: React.FC = () => {
       case 'Layout': return <Layout className={size} />;
       case 'GitBranch': return <GitBranch className={size} />;
       case 'Layers': return <Layers className={size} />;
-      case 'Flame': return <Flame className={size} />;
+      case 'Zap': return <Zap className={size} />;
+      case 'Sparkles': return <Sparkles className={size} />;
+      case 'Search': return <Search className={size} />;
       case 'Globe': return <Globe className={size} />;
       case 'Terminal': return <Terminal className={size} />;
       default: return <Code2 className={size} />;

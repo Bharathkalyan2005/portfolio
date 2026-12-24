@@ -1,14 +1,10 @@
 import React from 'react';
 import { useTheme } from '../context/ThemeContext';
-import { Moon, Sun, Github } from 'lucide-react';
+import { Moon, Sun, Github, Download } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
-interface NavbarProps {
-  onOpenResume: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
-  const { isDark, setTheme, theme } = useTheme();
+export const Navbar: React.FC = () => {
+  const { isDark, setTheme } = useTheme();
 
   const navLinks = [
     { name: 'Home', href: '#' },
@@ -123,10 +119,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Resume button */}
-          <button
-            onClick={onOpenResume}
-            className="hidden lg:flex items-center gap-1 px-3 py-2 font-poppins font-bold text-xs btn-press"
+          {/* Resume download link */}
+          <a
+            href="/resume.pdf"
+            download="Bharath_Kalyan_Resume.pdf"
+            className="hidden lg:flex items-center gap-1.5 px-3 py-2 font-poppins font-bold text-xs btn-press"
             style={{
               background: '#FFD84D',
               border: `2px solid ${inkColor}`,
@@ -135,8 +132,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               color: '#111111',
             }}
           >
+            <Download className="w-3.5 h-3.5" />
             Resume
-          </button>
+          </a>
         </div>
       </div>
     </header>

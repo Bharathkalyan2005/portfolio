@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import {
-  Code2, Database, Atom, FileCode, Brain, BarChart3,
-  Terminal, Send, ExternalLink
+  Code2, Database, Atom, Brain, BarChart3,
+  Terminal, Send, ExternalLink, MapPin, Zap, Layers, Sparkles
 } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -12,14 +12,15 @@ interface HeroSectionProps {
 }
 
 const heroSkillPills = [
+  { name: 'Next.js', icon: <Layers className="w-3.5 h-3.5" /> },
   { name: 'React', icon: <Atom className="w-3.5 h-3.5" /> },
-  { name: 'Python', icon: <Code2 className="w-3.5 h-3.5" /> },
-  { name: 'SQL', icon: <Database className="w-3.5 h-3.5" /> },
-  { name: 'JavaScript', icon: <FileCode className="w-3.5 h-3.5" /> },
-  { name: 'Power BI', icon: <BarChart3 className="w-3.5 h-3.5" /> },
   { name: 'TypeScript', icon: <Code2 className="w-3.5 h-3.5" /> },
+  { name: 'Python', icon: <Code2 className="w-3.5 h-3.5" /> },
+  { name: 'FastAPI', icon: <Zap className="w-3.5 h-3.5" /> },
+  { name: 'PostgreSQL', icon: <Database className="w-3.5 h-3.5" /> },
+  { name: 'RAG', icon: <Sparkles className="w-3.5 h-3.5" /> },
+  { name: 'Power BI', icon: <BarChart3 className="w-3.5 h-3.5" /> },
   { name: 'Machine Learning', icon: <Brain className="w-3.5 h-3.5" /> },
-  { name: 'MongoDB', icon: <Database className="w-3.5 h-3.5" /> },
 ];
 
 // SVG curly arrow for annotation
@@ -180,6 +181,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
             >
               Based in Nellore, India, I'm a Computer Science (AI & ML) undergrad and full-stack developer. I love working with data pipelines, machine learning models, and building clean, practical web apps.
             </motion.p>
+
+            {/* Availability & Relocation Pill */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="inline-flex items-center gap-2 px-4 py-2 font-poppins font-bold text-xs sm:text-sm"
+              style={{
+                background: '#A8F5A2',
+                border: `2px solid ${ink}`,
+                borderRadius: '8px',
+                boxShadow: `4px 4px 0px ${shadowColor}`,
+                color: '#111111',
+              }}
+            >
+              <MapPin className="w-4 h-4 shrink-0" />
+              <span>{PORTFOLIO_DATA.availability}</span>
+            </motion.div>
 
             {/* Buttons Row */}
             <motion.div
@@ -368,7 +387,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
         className="max-w-7xl mx-auto px-5 md:px-10 w-full mt-20"
       >
         <div
-          className="grid grid-cols-2 sm:grid-cols-4 gap-4"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4"
         >
           {PORTFOLIO_DATA.stats.map((stat, i) => (
             <motion.div

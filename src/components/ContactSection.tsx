@@ -3,17 +3,14 @@ import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import { Mail, Github, Linkedin, Copy, Check, Send } from 'lucide-react';
-import confetti from 'canvas-confetti';
 
 export const ContactSection: React.FC = () => {
   const { isDark } = useTheme();
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
   const bg = isDark ? '#111111' : '#FFFFFF';
-  const sectionBg = isDark ? '#111111' : '#FFFFFF';
 
   const [copied, setCopied] = useState(false);
-  const [formSent, setFormSent] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
   const handleCopyEmail = () => {
@@ -24,17 +21,11 @@ export const ContactSection: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    confetti({
-      particleCount: 80,
-      spread: 80,
-      origin: { y: 0.7 },
-      colors: ['#FFD84D', '#6FE8E0', '#A8F5A2', '#FFB3D1'],
-    });
-    setFormSent(true);
-    setTimeout(() => {
-      setFormSent(false);
-      setFormData({ name: '', email: '', message: '' });
-    }, 4000);
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    window.location.href = `mailto:${PORTFOLIO_DATA.email}?subject=${subject}&body=${body}`;
   };
 
   const inputStyle = {
@@ -219,102 +210,78 @@ export const ContactSection: React.FC = () => {
             Drop me a message! 📝
           </p>
 
-          {formSent ? (
-            <motion.div
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              className="py-8 text-center"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                className="block font-poppins font-bold text-xs mb-1.5"
+                style={{ color: ink }}
+              >
+                Your Name
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="Jane Doe"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                style={inputStyle}
+                onFocus={(e) => { (e.target as HTMLElement).style.boxShadow = `4px 4px 0px ${shadowColor}`; }}
+                onBlur={(e) => { (e.target as HTMLElement).style.boxShadow = 'none'; }}
+              />
+            </div>
+            <div>
+              <label
+                className="block font-poppins font-bold text-xs mb-1.5"
+                style={{ color: ink }}
+              >
+                Your Email
+              </label>
+              <input
+                type="email"
+                required
+                placeholder="jane@example.com"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                style={inputStyle}
+                onFocus={(e) => { (e.target as HTMLElement).style.boxShadow = `4px 4px 0px ${shadowColor}`; }}
+                onBlur={(e) => { (e.target as HTMLElement).style.boxShadow = 'none'; }}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              className="block font-poppins font-bold text-xs mb-1.5"
+              style={{ color: ink }}
             >
-              <div
-                className="inline-flex flex-col items-center gap-3 px-8 py-6 font-poppins font-bold text-sm"
-                style={{
-                  background: '#A8F5A2',
-                  border: `3px solid ${ink}`,
-                  borderRadius: '12px',
-                  boxShadow: `6px 6px 0px ${shadowColor}`,
-                  color: '#111111',
-                }}
-              >
-                <span className="text-4xl">🎉</span>
-                Thank you! Message received. I'll get back to you shortly.
-              </div>
-            </motion.div>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label
-                    className="block font-poppins font-bold text-xs mb-1.5"
-                    style={{ color: ink }}
-                  >
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Jane Doe"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    style={inputStyle}
-                    onFocus={(e) => { (e.target as HTMLElement).style.boxShadow = `4px 4px 0px ${shadowColor}`; }}
-                    onBlur={(e) => { (e.target as HTMLElement).style.boxShadow = 'none'; }}
-                  />
-                </div>
-                <div>
-                  <label
-                    className="block font-poppins font-bold text-xs mb-1.5"
-                    style={{ color: ink }}
-                  >
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="jane@example.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    style={inputStyle}
-                    onFocus={(e) => { (e.target as HTMLElement).style.boxShadow = `4px 4px 0px ${shadowColor}`; }}
-                    onBlur={(e) => { (e.target as HTMLElement).style.boxShadow = 'none'; }}
-                  />
-                </div>
-              </div>
+              Project Details or Message
+            </label>
+            <textarea
+              rows={4}
+              required
+              placeholder="Hi Bharath, let's discuss a potential project..."
+              value={formData.message}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              style={{ ...inputStyle, resize: 'vertical' }}
+              onFocus={(e) => { (e.target as HTMLElement).style.boxShadow = `4px 4px 0px ${shadowColor}`; }}
+              onBlur={(e) => { (e.target as HTMLElement).style.boxShadow = 'none'; }}
+            />
+          </div>
 
-              <div>
-                <label
-                  className="block font-poppins font-bold text-xs mb-1.5"
-                  style={{ color: ink }}
-                >
-                  Project Details or Message
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  placeholder="Hi Bharath, let's discuss a potential project..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  style={{ ...inputStyle, resize: 'vertical' }}
-                  onFocus={(e) => { (e.target as HTMLElement).style.boxShadow = `4px 4px 0px ${shadowColor}`; }}
-                  onBlur={(e) => { (e.target as HTMLElement).style.boxShadow = 'none'; }}
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-4 flex items-center justify-center gap-2 font-poppins font-black text-sm btn-press"
-                style={{
-                  background: '#6FE8E0',
-                  border: `3px solid ${ink}`,
-                  borderRadius: '10px',
-                  boxShadow: `6px 6px 0px ${shadowColor}`,
-                  color: '#111111',
-                }}
-              >
-                <Send className="w-4 h-4" />
-                Send Message →
-              </button>
-            </>
-          )}
+          <button
+            type="submit"
+            className="w-full py-4 flex items-center justify-center gap-2 font-poppins font-black text-sm btn-press"
+            style={{
+              background: '#6FE8E0',
+              border: `3px solid ${ink}`,
+              borderRadius: '10px',
+              boxShadow: `6px 6px 0px ${shadowColor}`,
+              color: '#111111',
+            }}
+          >
+            <Send className="w-4 h-4" />
+            Send Message →
+          </button>
         </motion.form>
 
         {/* Footer */}

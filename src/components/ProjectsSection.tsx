@@ -32,12 +32,13 @@ export const ProjectsSection: React.FC = () => {
           🚀 Projects
         </motion.div>
 
+        {/* Heading 1: Featured Projects */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="font-poppins font-black mb-16"
+          className="font-poppins font-black mb-12"
           style={{
             fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
             color: ink,
@@ -54,17 +55,56 @@ export const ProjectsSection: React.FC = () => {
               boxShadow: `4px 4px 0px ${shadowColor}`,
             }}
           >
-            Engineering
-          </span>{' '}
-          & Data Work
+            Projects
+          </span>
         </motion.h2>
 
         <div className="space-y-10">
-          {PORTFOLIO_DATA.projects.map((project, index) => (
+          {PORTFOLIO_DATA.featuredProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
               index={index}
+              displayNumber={String(index + 1).padStart(2, '0')}
+              accentColor={projectAccentColors[index % projectAccentColors.length]}
+            />
+          ))}
+        </div>
+
+        {/* Heading 2: Client Projects */}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="font-poppins font-black mt-24 mb-12"
+          style={{
+            fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+            color: ink,
+            lineHeight: 1.1,
+          }}
+        >
+          Client{' '}
+          <span
+            style={{
+              background: '#FFD84D',
+              padding: '2px 10px',
+              border: `3px solid ${ink}`,
+              borderRadius: '8px',
+              boxShadow: `4px 4px 0px ${shadowColor}`,
+            }}
+          >
+            Projects
+          </span>
+        </motion.h2>
+
+        <div className="space-y-10">
+          {PORTFOLIO_DATA.clientProjects.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              displayNumber={String(index + 1).padStart(2, '0')}
               accentColor={projectAccentColors[index % projectAccentColors.length]}
             />
           ))}
@@ -77,14 +117,21 @@ export const ProjectsSection: React.FC = () => {
 interface ProjectCardProps {
   project: ProjectItem;
   index: number;
+  displayNumber: string;
   accentColor: string;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, accentColor }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({
+  project,
+  index,
+  displayNumber,
+  accentColor,
+}) => {
   const { isDark } = useTheme();
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
   const bg = isDark ? '#111111' : '#FFFFFF';
+  const hasLinks = Boolean(project.links?.length || project.githubUrl);
 
   return (
     <motion.div
@@ -114,7 +161,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, accentColor }
               color: '#111111',
             }}
           >
-            {project.index}
+            {displayNumber}
           </span>
           <div>
             {/* Category badge */}
@@ -128,7 +175,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, accentColor }
                 color: '#111111',
               }}
             >
-              {project.category === 'Client' ? '👔 Client' : '⚡ Personal'}
+              {project.group === 'Client' ? '👔 Client' : '⚡ Featured'}
             </span>
             <h3
               className="font-poppins font-black text-xl"
@@ -136,62 +183,59 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, accentColor }
             >
               {project.title}
             </h3>
+            {project.subtitle && (
+              <p
+                className="font-poppins font-semibold text-xs mt-0.5"
+                style={{ color: isDark ? '#AAAAAA' : '#666666' }}
+              >
+                {project.subtitle}
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Action buttons */}
-        <div className="flex items-center gap-3 flex-shrink-0">
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 font-poppins font-bold text-xs btn-press"
-              style={{
-                background: accentColor,
-                border: `2px solid ${ink}`,
-                borderRadius: '8px',
-                boxShadow: `4px 4px 0px ${shadowColor}`,
-                color: '#111111',
-              }}
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              Live Project
-            </a>
-          )}
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 font-poppins font-bold text-xs btn-press"
-              style={{
-                background: isDark ? '#222222' : '#FFFFFF',
-                border: `2px solid ${ink}`,
-                borderRadius: '8px',
-                boxShadow: `4px 4px 0px ${shadowColor}`,
-                color: ink,
-              }}
-            >
-              <Github className="w-3.5 h-3.5" />
-              GitHub
-            </a>
-          )}
-          {!project.demoUrl && !project.githubUrl && (
-            <span
-              className="flex items-center gap-2 px-4 py-2 font-poppins font-bold text-xs"
-              style={{
-                background: isDark ? '#333333' : '#F0F0F0',
-                border: `2px solid ${ink}`,
-                borderRadius: '8px',
-                color: ink,
-              }}
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              View Spec
-            </span>
-          )}
-        </div>
+        {/* Action buttons — rendered only when links exist */}
+        {hasLinks && (
+          <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+            {project.links?.map((link, linkIdx) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 font-poppins font-bold text-xs btn-press"
+                style={{
+                  background: linkIdx === 0 ? accentColor : (isDark ? '#222222' : '#FFFFFF'),
+                  border: `2px solid ${ink}`,
+                  borderRadius: '8px',
+                  boxShadow: `4px 4px 0px ${shadowColor}`,
+                  color: linkIdx === 0 ? '#111111' : ink,
+                }}
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                {link.label}
+              </a>
+            ))}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 font-poppins font-bold text-xs btn-press"
+                style={{
+                  background: isDark ? '#222222' : '#FFFFFF',
+                  border: `2px solid ${ink}`,
+                  borderRadius: '8px',
+                  boxShadow: `4px 4px 0px ${shadowColor}`,
+                  color: ink,
+                }}
+              >
+                <Github className="w-3.5 h-3.5" />
+                GitHub
+              </a>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Middle content row */}
