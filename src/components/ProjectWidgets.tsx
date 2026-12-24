@@ -46,6 +46,8 @@ export const ProjectWidget: React.FC<WidgetProps> = ({ type, isDark = false }) =
 const RAGWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
+  const accentIcon = isDark ? '#6FE8E0' : '#0F766E';
+  const mutedText = isDark ? '#D4D4D4' : '#333333';
 
   const [activeStep, setActiveStep] = useState<number>(0);
 
@@ -59,7 +61,7 @@ const RAGWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
 
   return (
     <div
-      className="w-full p-4 font-poppins text-xs space-y-3"
+      className="w-full p-3.5 sm:p-4 font-poppins text-xs space-y-2.5"
       style={{
         background: isDark ? '#1A1A1A' : '#F9F9F9',
         border: `3px solid ${ink}`,
@@ -69,11 +71,11 @@ const RAGWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
       }}
     >
       <div
-        className="flex items-center justify-between border-b pb-2"
+        className="flex flex-wrap items-center justify-between gap-2 border-b pb-2"
         style={{ borderColor: isDark ? '#333' : '#DDD' }}
       >
         <div className="flex items-center gap-2 font-bold">
-          <Database className="w-4 h-4" style={{ color: '#6FE8E0' }} />
+          <Database className="w-4 h-4 shrink-0" style={{ color: accentIcon }} />
           <span>Multi-Year RAG Pipeline</span>
         </div>
         <span
@@ -98,7 +100,7 @@ const RAGWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
               <button
                 type="button"
                 onClick={() => setActiveStep(idx)}
-                className="px-2 py-1.5 font-bold text-[10px] transition-all cursor-pointer"
+                className="px-2 py-1 font-bold text-[10px] transition-all cursor-pointer"
                 style={{
                   background: isActive ? '#6FE8E0' : (isDark ? '#252525' : '#FFFFFF'),
                   border: `2px solid ${ink}`,
@@ -110,7 +112,7 @@ const RAGWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
                 {stage.label}
               </button>
               {idx < stages.length - 1 && (
-                <ArrowRight className="w-3 h-3 shrink-0 opacity-70" />
+                <ArrowRight className="w-3 h-3 shrink-0" style={{ color: mutedText }} />
               )}
             </React.Fragment>
           );
@@ -118,14 +120,14 @@ const RAGWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
       </div>
 
       <div
-        className="p-2.5 rounded-lg text-[11px] font-semibold"
+        className="p-2.5 rounded-lg text-[11px]"
         style={{
           background: isDark ? '#252525' : '#FFFFFF',
           border: `2px solid ${ink}`,
         }}
       >
         <span className="font-black">{stages[activeStep].label}:</span>{' '}
-        <span className="font-normal opacity-90">{stages[activeStep].detail}</span>
+        <span style={{ color: mutedText }}>{stages[activeStep].detail}</span>
       </div>
 
       <div
@@ -137,15 +139,15 @@ const RAGWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
         }}
       >
         <div>
-          <p className="text-[9px] font-bold uppercase opacity-80">Eval Set</p>
+          <p className="text-[9px] font-bold uppercase">Eval Set</p>
           <p className="text-xs font-black">55 questions</p>
         </div>
         <div>
-          <p className="text-[9px] font-bold uppercase opacity-80">Recall@5</p>
+          <p className="text-[9px] font-bold uppercase">Recall@5</p>
           <p className="text-xs font-black">49.1% → 69.1%</p>
         </div>
         <div>
-          <p className="text-[9px] font-bold uppercase opacity-80">MRR</p>
+          <p className="text-[9px] font-bold uppercase">MRR</p>
           <p className="text-xs font-black">0.32 → 0.63</p>
         </div>
       </div>
@@ -157,11 +159,13 @@ const RAGWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
 const BusinexaWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
+  const accentIcon = isDark ? '#6FE8E0' : '#0F766E';
+  const mutedText = isDark ? '#D4D4D4' : '#333333';
   const [view, setView] = useState<'kpis' | 'summary'>('kpis');
 
   return (
     <div
-      className="w-full p-4 font-poppins text-xs space-y-3"
+      className="w-full p-3.5 sm:p-4 font-poppins text-xs space-y-2.5"
       style={{
         background: isDark ? '#1A1A1A' : '#F9F9F9',
         border: `3px solid ${ink}`,
@@ -171,11 +175,11 @@ const BusinexaWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
       }}
     >
       <div
-        className="flex items-center justify-between border-b pb-2"
+        className="flex flex-wrap items-center justify-between gap-2 border-b pb-2"
         style={{ borderColor: isDark ? '#333' : '#DDD' }}
       >
         <div className="flex items-center gap-2 font-bold">
-          <BarChart3 className="w-4 h-4" style={{ color: '#6FE8E0' }} />
+          <BarChart3 className="w-4 h-4 shrink-0" style={{ color: accentIcon }} />
           <span>Businexa AI Workspace</span>
         </div>
         <div className="flex gap-1">
@@ -211,14 +215,14 @@ const BusinexaWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
         >
           PostgreSQL + Pandas
         </span>
-        <ArrowRight className="w-3 h-3 shrink-0" />
+        <ArrowRight className="w-3 h-3 shrink-0" style={{ color: mutedText }} />
         <span
           className="px-2 py-1"
           style={{ background: '#FFD84D', border: `2px solid ${ink}`, borderRadius: '6px', color: '#111111' }}
         >
           Aggregated KPIs
         </span>
-        <ArrowRight className="w-3 h-3 shrink-0" />
+        <ArrowRight className="w-3 h-3 shrink-0" style={{ color: mutedText }} />
         <span
           className="px-2 py-1"
           style={{ background: '#6FE8E0', border: `2px solid ${ink}`, borderRadius: '6px', color: '#111111' }}
@@ -232,7 +236,7 @@ const BusinexaWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
           {['Dashboards', 'KPIs', 'Small Business Metrics'].map((item) => (
             <div
               key={item}
-              className="p-2.5 font-bold text-[10px]"
+              className="p-2 font-bold text-[10px]"
               style={{
                 background: isDark ? '#252525' : '#FFFFFF',
                 border: `2px solid ${ink}`,
@@ -252,10 +256,10 @@ const BusinexaWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
           }}
         >
           <p className="font-bold flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5" style={{ color: '#6FE8E0' }} />
+            <FileText className="w-3.5 h-3.5" style={{ color: accentIcon }} />
             Executive Summary Generation
           </p>
-          <p className="text-[10px] opacity-85">
+          <p className="text-[10px]" style={{ color: mutedText }}>
             Summaries are generated from computed KPI metrics via FastAPI without exposing underlying table records.
           </p>
         </div>
@@ -280,13 +284,15 @@ const BusinexaWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
 const SalaryPredictorWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
+  const accentIcon = isDark ? '#6FE8E0' : '#0F766E';
+  const mutedText = isDark ? '#D4D4D4' : '#333333';
 
   const [model, setModel] = useState<'Scikit-learn' | 'XGBoost'>('XGBoost');
   const [selectedAttr, setSelectedAttr] = useState<'Job Role' | 'Experience' | 'Skills' | 'Location'>('Job Role');
 
   return (
     <div
-      className="w-full p-4 font-poppins text-xs space-y-3"
+      className="w-full p-3.5 sm:p-4 font-poppins text-xs space-y-2.5"
       style={{
         background: isDark ? '#1A1A1A' : '#F9F9F9',
         border: `3px solid ${ink}`,
@@ -296,11 +302,11 @@ const SalaryPredictorWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
       }}
     >
       <div
-        className="flex items-center justify-between border-b pb-2"
+        className="flex flex-wrap items-center justify-between gap-2 border-b pb-2"
         style={{ borderColor: isDark ? '#333' : '#DDD' }}
       >
         <div className="flex items-center gap-2">
-          <Cpu className="w-4 h-4" style={{ color: '#6FE8E0' }} />
+          <Cpu className="w-4 h-4 shrink-0" style={{ color: accentIcon }} />
           <span className="font-bold text-xs">Salary & Negotiation App</span>
         </div>
         <div className="flex gap-1 text-[10px]">
@@ -328,7 +334,7 @@ const SalaryPredictorWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
         style={{ background: isDark ? '#252525' : '#FFF', border: `2px solid ${ink}` }}
       >
         <p className="text-[11px] font-bold flex items-center gap-1.5">
-          <Sliders className="w-3.5 h-3.5" style={{ color: '#6FE8E0' }} />
+          <Sliders className="w-3.5 h-3.5 shrink-0" style={{ color: accentIcon }} />
           Job & Candidate Attributes
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -352,7 +358,7 @@ const SalaryPredictorWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
       </div>
 
       <div
-        className="p-3 font-bold flex items-center justify-between"
+        className="p-2.5 font-bold flex items-center justify-between gap-2"
         style={{
           background: '#FFD84D',
           border: `2px solid ${ink}`,
@@ -366,10 +372,10 @@ const SalaryPredictorWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
             Salary Estimate & Negotiation Insights ({selectedAttr})
           </p>
         </div>
-        <Sparkles className="w-5 h-5 shrink-0" />
+        <Sparkles className="w-4 h-4 shrink-0" />
       </div>
 
-      <div className="flex items-center justify-between text-[10px] font-bold opacity-85 pt-0.5">
+      <div className="flex items-center justify-between text-[10px] font-bold" style={{ color: mutedText }}>
         <span>API: Flask</span>
         <span>UI: Streamlit</span>
       </div>
@@ -381,6 +387,8 @@ const SalaryPredictorWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
 const NetflixWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
+  const accentIcon = isDark ? '#6FE8E0' : '#0F766E';
+  const mutedText = isDark ? '#D4D4D4' : '#333333';
   const [activeDim, setActiveDim] = useState<'Content Types' | 'Genres' | 'Ratings' | 'Release Years'>('Content Types');
 
   const dimensions: Record<
@@ -407,7 +415,7 @@ const NetflixWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
 
   return (
     <div
-      className="w-full p-4 font-poppins text-xs space-y-3"
+      className="w-full p-3.5 sm:p-4 font-poppins text-xs space-y-2.5"
       style={{
         background: isDark ? '#1A1A1A' : '#F9F9F9',
         border: `3px solid ${ink}`,
@@ -417,14 +425,16 @@ const NetflixWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
       }}
     >
       <div
-        className="flex items-center justify-between border-b pb-2"
+        className="flex flex-wrap items-center justify-between gap-2 border-b pb-2"
         style={{ borderColor: isDark ? '#333' : '#DDD' }}
       >
         <div className="flex items-center gap-2 font-bold">
-          <BarChart3 className="w-4 h-4" style={{ color: '#6FE8E0' }} />
+          <BarChart3 className="w-4 h-4 shrink-0" style={{ color: accentIcon }} />
           <span>Power BI Catalog Analytics</span>
         </div>
-        <span className="text-[10px] font-bold opacity-80">Excel · Power Query · Power BI</span>
+        <span className="text-[10px] font-bold" style={{ color: mutedText }}>
+          Excel · Power Query · Power BI
+        </span>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
@@ -458,7 +468,9 @@ const NetflixWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
         }}
       >
         <p className="font-bold">{activeDim}</p>
-        <p className="text-[10px] opacity-85 mt-0.5">{dimensions[activeDim].desc}</p>
+        <p className="text-[10px] mt-0.5" style={{ color: mutedText }}>
+          {dimensions[activeDim].desc}
+        </p>
       </div>
     </div>
   );
@@ -468,12 +480,14 @@ const NetflixWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
 const SuciHomeWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
+  const accentIcon = isDark ? '#6FE8E0' : '#0F766E';
+  const mutedText = isDark ? '#D4D4D4' : '#333333';
   const [tab, setTab] = useState<'booking' | 'employee'>('booking');
   const [property, setProperty] = useState<'1BHK' | '2BHK' | '3BHK'>('2BHK');
 
   return (
     <div
-      className="w-full p-4 font-poppins text-xs space-y-3"
+      className="w-full p-3.5 sm:p-4 font-poppins text-xs space-y-2.5"
       style={{
         background: isDark ? '#1A1A1A' : '#F9F9F9',
         border: `3px solid ${ink}`,
@@ -483,11 +497,11 @@ const SuciHomeWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
       }}
     >
       <div
-        className="flex items-center justify-between border-b pb-2"
+        className="flex flex-wrap items-center justify-between gap-2 border-b pb-2"
         style={{ borderColor: isDark ? '#333' : '#DDD' }}
       >
         <div className="flex items-center gap-2 font-bold">
-          <Home className="w-4 h-4" style={{ color: '#6FE8E0' }} />
+          <Home className="w-4 h-4 shrink-0" style={{ color: accentIcon }} />
           <span>Suci Home Platform</span>
         </div>
         <div className="flex gap-1">
@@ -526,7 +540,9 @@ const SuciHomeWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
             className="p-2.5 rounded-lg space-y-2"
             style={{ background: isDark ? '#252525' : '#FFFFFF', border: `2px solid ${ink}` }}
           >
-            <p className="text-[10px] font-bold uppercase opacity-75">Property Type</p>
+            <p className="text-[10px] font-bold uppercase" style={{ color: mutedText }}>
+              Property Type
+            </p>
             <div className="grid grid-cols-3 gap-2">
               {(['1BHK', '2BHK', '3BHK'] as const).map((p) => (
                 <button
@@ -596,6 +612,8 @@ const SuciHomeWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
 const AstrologyWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
+  const accentIcon = isDark ? '#6FE8E0' : '#0F766E';
+  const mutedText = isDark ? '#D4D4D4' : '#333333';
   const [lang, setLang] = useState<'en' | 'te'>('en');
 
   const copy = {
@@ -613,7 +631,7 @@ const AstrologyWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
 
   return (
     <div
-      className="w-full p-4 font-poppins text-xs space-y-3"
+      className="w-full p-3.5 sm:p-4 font-poppins text-xs space-y-2.5"
       style={{
         background: isDark ? '#1A1A1A' : '#F9F9F9',
         border: `3px solid ${ink}`,
@@ -623,11 +641,11 @@ const AstrologyWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
       }}
     >
       <div
-        className="flex items-center justify-between border-b pb-2"
+        className="flex flex-wrap items-center justify-between gap-2 border-b pb-2"
         style={{ borderColor: isDark ? '#333' : '#DDD' }}
       >
         <div className="flex items-center gap-2 font-bold">
-          <Languages className="w-4 h-4" style={{ color: '#6FE8E0' }} />
+          <Languages className="w-4 h-4 shrink-0" style={{ color: accentIcon }} />
           <span>Bilingual Booking</span>
         </div>
         <div className="flex gap-1">
@@ -666,7 +684,7 @@ const AstrologyWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
       >
         <p className="font-black text-xs">{copy[lang].title}</p>
         <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-          <Calendar className="w-3.5 h-3.5 shrink-0" style={{ color: '#6FE8E0' }} />
+          <Calendar className="w-3.5 h-3.5 shrink-0" style={{ color: accentIcon }} />
           <span>{copy[lang].slot}</span>
         </div>
       </div>
@@ -683,7 +701,7 @@ const AstrologyWidget: React.FC<{ isDark: boolean }> = ({ isDark }) => {
         <span>{copy[lang].followup}</span>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] font-bold opacity-80">
+      <div className="flex items-center justify-between text-[10px] font-bold" style={{ color: mutedText }}>
         <span>Auth: Clerk</span>
         <span>DB: Neon PostgreSQL</span>
       </div>

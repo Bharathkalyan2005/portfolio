@@ -10,18 +10,20 @@ const categoryColors: Record<string, string> = {
   AI: '#A8F5A2',
 };
 
+const certChipColors = ['#FFD84D', '#6FE8E0', '#A8F5A2', '#FFB3D1'];
+
 export const ExperienceSection: React.FC = () => {
   const { isDark } = useTheme();
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
   const bg = isDark ? '#111111' : '#FFFFFF';
-  const sectionBg = isDark ? '#111111' : '#FFFFFF';
+  const accentText = isDark ? '#6FE8E0' : '#0F766E';
 
   return (
     <section
       id="experience"
-      className="relative py-24 px-5 md:px-10"
-      style={{ backgroundColor: sectionBg }}
+      className="relative py-14 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
+      style={{ backgroundColor: bg }}
     >
       <div className="max-w-5xl mx-auto">
         {/* Section tag */}
@@ -37,25 +39,27 @@ export const ExperienceSection: React.FC = () => {
         </motion.div>
 
         <motion.h2
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="font-poppins font-black mb-16"
+          transition={{ duration: 0.6 }}
+          className="font-poppins font-black mb-10"
           style={{
-            fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+            fontSize: 'clamp(2rem, 5vw, 3.25rem)',
             color: ink,
-            lineHeight: 1.1,
+            lineHeight: 1.15,
           }}
         >
           Engineering ·{' '}
           <span
             style={{
               background: '#FFD84D',
+              color: '#111111',
               padding: '2px 10px',
               border: `3px solid ${ink}`,
               borderRadius: '8px',
               boxShadow: `4px 4px 0px ${shadowColor}`,
+              display: 'inline-block',
             }}
           >
             AI
@@ -67,25 +71,27 @@ export const ExperienceSection: React.FC = () => {
         <div className="relative">
           {/* Vertical line */}
           <div
-            className="absolute left-5 top-0 bottom-0 w-[3px]"
+            className="absolute left-3 sm:left-5 top-0 bottom-0 w-[3px]"
+            aria-hidden="true"
             style={{ background: isDark ? '#444444' : '#E5E5E5' }}
           />
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             {PORTFOLIO_DATA.experiences.map((exp, index) => {
               const catColor = categoryColors[exp.category] || '#6FE8E0';
               return (
                 <motion.div
                   key={exp.id}
-                  initial={{ opacity: 0, x: -30, y: 20 }}
+                  initial={{ opacity: 0, x: -24, y: 16 }}
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: true, margin: '-50px' }}
-                  transition={{ duration: 0.6, delay: index * 0.12 }}
-                  className="relative pl-16"
+                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  className="relative pl-9 sm:pl-16"
                 >
                   {/* Timeline dot */}
                   <div
-                    className="absolute left-2.5 top-6 w-5 h-5 -translate-x-1/2"
+                    className="absolute left-1 sm:left-2.5 top-6 w-4 h-4 sm:w-5 sm:h-5 -translate-x-1/2"
+                    aria-hidden="true"
                     style={{
                       background: catColor,
                       border: `3px solid ${ink}`,
@@ -96,7 +102,7 @@ export const ExperienceSection: React.FC = () => {
 
                   {/* Card */}
                   <div
-                    className="p-6"
+                    className="p-4 sm:p-6"
                     style={{
                       background: bg,
                       border: `3px solid ${ink}`,
@@ -105,11 +111,10 @@ export const ExperienceSection: React.FC = () => {
                     }}
                   >
                     {/* Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
                       <div>
-                        {/* Category badge */}
                         <span
-                          className="inline-flex items-center gap-1.5 px-3 py-1 font-poppins font-bold text-xs mb-2"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 font-poppins font-bold text-xs mb-1.5"
                           style={{
                             background: catColor,
                             border: `2px solid ${ink}`,
@@ -120,22 +125,16 @@ export const ExperienceSection: React.FC = () => {
                         >
                           {exp.category}
                         </span>
-                        <h3
-                          className="font-poppins font-black text-xl"
-                          style={{ color: ink }}
-                        >
+                        <h3 className="font-poppins font-black text-lg sm:text-xl" style={{ color: ink }}>
                           {exp.role}
                         </h3>
-                        <p
-                          className="font-poppins font-bold text-sm mt-0.5"
-                          style={{ color: '#6FE8E0', WebkitTextStroke: isDark ? '0px' : '0.2px #111111' }}
-                        >
+                        <p className="font-poppins font-bold text-sm mt-0.5" style={{ color: accentText }}>
                           {exp.company}
                         </p>
                       </div>
 
                       <div
-                        className="flex items-center gap-2 px-3 py-1.5 font-poppins font-semibold text-xs w-fit"
+                        className="flex items-center gap-2 px-3 py-1.5 font-poppins font-semibold text-xs w-fit shrink-0"
                         style={{
                           background: '#FFD84D',
                           border: `2px solid ${ink}`,
@@ -150,16 +149,16 @@ export const ExperienceSection: React.FC = () => {
                     </div>
 
                     {/* Bullets */}
-                    <ul className="space-y-2">
+                    <ul className="space-y-1.5">
                       {exp.bullets.map((bullet, bIdx) => (
                         <li
                           key={bIdx}
-                          className="flex items-start gap-3 font-poppins text-sm leading-relaxed"
-                          style={{ color: isDark ? '#CCCCCC' : '#444444' }}
+                          className="flex items-start gap-2.5 font-poppins text-sm leading-relaxed"
+                          style={{ color: isDark ? '#E0E0E0' : '#333333' }}
                         >
                           <CheckCircle2
                             className="w-4 h-4 shrink-0 mt-0.5"
-                            style={{ color: catColor }}
+                            style={{ color: isDark ? catColor : '#111111' }}
                           />
                           <span>{bullet}</span>
                         </li>
@@ -172,76 +171,69 @@ export const ExperienceSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Certifications */}
+        {/* Certifications — compact wrapped row of small chips */}
         {PORTFOLIO_DATA.certifications.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.6 }}
-            className="mt-16"
+            transition={{ duration: 0.5 }}
+            className="mt-10"
           >
             <h3
-              className="font-poppins font-black text-2xl mb-6 flex items-center gap-3"
+              className="font-poppins font-black text-xl mb-4 flex items-center gap-2.5"
               style={{ color: ink }}
             >
               <span
-                className="w-9 h-9 flex items-center justify-center"
+                className="w-8 h-8 flex items-center justify-center shrink-0"
                 style={{
                   background: '#FFB3D1',
                   border: `2px solid ${ink}`,
                   borderRadius: '8px',
-                  boxShadow: `3px 3px 0px ${shadowColor}`,
+                  boxShadow: `2px 2px 0px ${shadowColor}`,
                   color: '#111111',
                 }}
               >
-                <Award className="w-5 h-5" />
+                <Award className="w-4 h-4" />
               </span>
               Certifications
             </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {PORTFOLIO_DATA.certifications.map((cert) => (
-                <div
-                  key={cert.id}
-                  className="p-5 flex items-start justify-between gap-4"
-                  style={{
-                    background: bg,
-                    border: `3px solid ${ink}`,
-                    borderRadius: '12px',
-                    boxShadow: `5px 5px 0px ${shadowColor}`,
-                  }}
-                >
-                  <div>
-                    <p
-                      className="font-poppins font-black text-base"
-                      style={{ color: ink }}
-                    >
-                      {cert.title}
-                    </p>
-                    <p
-                      className="font-poppins font-semibold text-xs mt-1"
-                      style={{ color: isDark ? '#CCCCCC' : '#555555' }}
-                    >
-                      {cert.issuer}
-                    </p>
-                  </div>
-                  {cert.date && (
+            <div className="flex flex-wrap gap-2.5">
+              {PORTFOLIO_DATA.certifications.map((cert, idx) => {
+                const chipBg = certChipColors[idx % certChipColors.length];
+                return (
+                  <div
+                    key={cert.id}
+                    className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 font-poppins text-xs max-w-full"
+                    style={{
+                      background: isDark ? '#1A1A1A' : '#FFFFFF',
+                      border: `2px solid ${ink}`,
+                      borderRadius: '8px',
+                      boxShadow: `3px 3px 0px ${shadowColor}`,
+                      color: ink,
+                    }}
+                  >
                     <span
-                      className="shrink-0 px-2.5 py-1 font-poppins font-bold text-xs"
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ background: chipBg, border: `1px solid ${ink}` }}
+                    />
+                    <span className="font-bold">{cert.title}</span>
+                    <span
+                      className="px-1.5 py-0.5 font-bold text-[10px]"
                       style={{
-                        background: '#FFB3D1',
-                        border: `2px solid ${ink}`,
-                        borderRadius: '6px',
-                        boxShadow: `2px 2px 0px ${shadowColor}`,
+                        background: chipBg,
+                        border: `1.5px solid ${ink}`,
+                        borderRadius: '4px',
                         color: '#111111',
                       }}
                     >
-                      {cert.date}
+                      {cert.issuer}
+                      {cert.date ? ` · ${cert.date}` : ''}
                     </span>
-                  )}
-                </div>
-              ))}
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
         )}

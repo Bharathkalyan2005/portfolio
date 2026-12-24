@@ -34,9 +34,17 @@ export interface ProjectItem {
   subtitle?: string;
   group: 'Featured' | 'Client';
   stack: string[];
+  result: string;
   description: string;
+  whatIDid: string;
   highlights: string[];
+  /** Optional path to a project screenshot in public/screenshots/ */
+  screenshot?: string;
+  /** Primary live deployment URL */
+  demoUrl?: string;
+  /** Optional additional live links (e.g. secondary portal) */
   links?: ProjectLink[];
+  /** Optional GitHub repository URL */
   githubUrl?: string;
   type: ProjectWidgetType;
 }
@@ -143,13 +151,20 @@ const featuredProjects: ProjectItem[] = [
     subtitle: 'Multi-Year RAG System',
     group: 'Featured',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Streamlit'],
+    result: 'Recall@5 improved from 49.1% to 69.1% on 55 test questions',
     description:
       "Multi-year RAG system answering financial and risk questions on Apple's FY2021–FY2025 10-K filings with source citations.",
+    whatIDid:
+      "Built the FastAPI and Streamlit RAG pipeline with PostgreSQL pgvector hybrid vector-keyword search, Reciprocal Rank Fusion, and reranking across 736 chunks.",
     highlights: [
       "Answers financial and risk questions on Apple's FY2021–FY2025 10-K filings with source citations.",
       'Hybrid vector and keyword search with Reciprocal Rank Fusion and reranking over 736 chunks.',
       'On 55 questions, Recall@5 improved from 49.1% to 69.1% and MRR from 0.32 to 0.63.',
     ],
+    // PLACEHOLDER: Uncomment once you add public/screenshots/rag.png
+    // screenshot: '/screenshots/rag.png',
+    // PLACEHOLDER: Add your GitHub repo URL if public
+    // githubUrl: '',
     type: 'rag',
   },
   {
@@ -159,12 +174,19 @@ const featuredProjects: ProjectItem[] = [
     subtitle: 'Business Analytics Platform',
     group: 'Featured',
     stack: ['Next.js', 'React', 'FastAPI', 'Pandas', 'PostgreSQL'],
+    result: 'Dashboards, KPIs and written summaries with raw data rows never sent to LLMs',
     description:
       'Business analytics platform providing dashboards, KPIs and written summaries for small businesses.',
+    whatIDid:
+      'Built a Next.js, React, and FastAPI analytics platform using Pandas and PostgreSQL to serve dashboards, KPIs, and LLM summaries without sending raw data rows.',
     highlights: [
       'Dashboards, KPIs and written summaries for small businesses.',
       'Raw data rows are never sent to the LLMs.',
     ],
+    // PLACEHOLDER: Uncomment once you add public/screenshots/businexa.png
+    // screenshot: '/screenshots/businexa.png',
+    // PLACEHOLDER: Add your GitHub repo URL if public
+    // githubUrl: '',
     type: 'businexa',
   },
   {
@@ -173,11 +195,18 @@ const featuredProjects: ProjectItem[] = [
     title: 'AI-Powered Salary Prediction System',
     group: 'Featured',
     stack: ['Python', 'Scikit-learn', 'XGBoost', 'Flask', 'Streamlit'],
+    result: 'Estimates salaries from job and candidate attributes with negotiation insights',
     description:
       'Machine learning application estimating salaries from job and candidate attributes with negotiation insights.',
+    whatIDid:
+      'Built a Scikit-learn and XGBoost salary estimator served via Flask and Streamlit to provide compensation estimates and negotiation insights.',
     highlights: [
       'Estimates salaries from job and candidate attributes, with negotiation insights.',
     ],
+    // PLACEHOLDER: Uncomment once you add public/screenshots/salary.png
+    // screenshot: '/screenshots/salary.png',
+    // PLACEHOLDER: Add your GitHub repo URL if public
+    // githubUrl: '',
     type: 'salary',
   },
   {
@@ -186,11 +215,18 @@ const featuredProjects: ProjectItem[] = [
     title: 'Netflix Movie Analytics Dashboard',
     group: 'Featured',
     stack: ['Excel', 'Power Query', 'Power BI'],
+    result: 'Catalog analytics across content types, genres, ratings and release years',
     description:
       'Interactive Power BI analytics dashboard examining catalog content across types, genres, ratings and release years.',
+    whatIDid:
+      'Prepared catalog data with Excel and Power Query and built a Power BI dashboard covering content types, genres, ratings, and release years.',
     highlights: [
       'Analyses content types, genres, ratings and release years.',
     ],
+    // PLACEHOLDER: Uncomment once you add public/screenshots/netflix.png
+    // screenshot: '/screenshots/netflix.png',
+    // PLACEHOLDER: Add your GitHub repo URL if public
+    // githubUrl: '',
     type: 'netflix',
   },
 ];
@@ -203,16 +239,23 @@ const clientProjects: ProjectItem[] = [
     subtitle: 'Home-Cleaning Service Platform',
     group: 'Client',
     stack: ['React', 'JavaScript', 'SQL', 'Vercel'],
+    result: 'Live customer booking site and employee portal deployed on Vercel',
     description:
       'Web-based home-cleaning service booking platform and companion employee portal.',
+    whatIDid:
+      'Developed booking workflows for service selection, 1BHK/2BHK/3BHK property types, and time slots plus an employee portal with registration, document upload, admin dashboard, and cleaner PIN login.',
     highlights: [
       'Booking with service selection, property types and time slots.',
       'Employee portal with registration, document upload, admin dashboard and cleaner PIN login.',
     ],
+    // PLACEHOLDER: Uncomment once you add public/screenshots/suci-home.png
+    // screenshot: '/screenshots/suci-home.png',
+    demoUrl: 'https://sparkclean-orcin.vercel.app/',
     links: [
-      { label: 'Customer Site', url: 'https://sparkclean-orcin.vercel.app/' },
       { label: 'Employee Portal', url: 'https://suci-home-employee.vercel.app/' },
     ],
+    // PLACEHOLDER: Add your GitHub repo URL if public
+    // githubUrl: '',
     type: 'ems',
   },
   {
@@ -222,13 +265,20 @@ const clientProjects: ProjectItem[] = [
     subtitle: 'Astrology Consultation Booking Site',
     group: 'Client',
     stack: ['Next.js', 'Clerk', 'Neon PostgreSQL', 'Vercel'],
+    result: 'Live bilingual Telugu and English consultation booking site with WhatsApp follow-up',
     description:
       'Bilingual Telugu and English astrology consultation booking platform with slot scheduling and WhatsApp follow-up.',
+    whatIDid:
+      'Built a bilingual Telugu and English booking platform with Next.js, Clerk, and Neon PostgreSQL supporting slot scheduling and WhatsApp follow-up.',
     highlights: [
       'Bilingual Telugu and English site with slot booking.',
       'WhatsApp follow-up for each booking.',
     ],
-    links: [{ label: 'Live Site', url: 'https://hasta-rekha-sooty.vercel.app/' }],
+    // PLACEHOLDER: Uncomment once you add public/screenshots/hasta-rekha.png
+    // screenshot: '/screenshots/hasta-rekha.png',
+    demoUrl: 'https://hasta-rekha-sooty.vercel.app/',
+    // PLACEHOLDER: Add your GitHub repo URL if public
+    // githubUrl: '',
     type: 'astrology',
   },
 ];
@@ -240,8 +290,11 @@ export const PORTFOLIO_DATA = {
   fullName: 'Chapala Bharath Kalyan',
   title: 'Software Engineer & AI Builder',
   subTitle: 'Building things with data & code.',
+  recruiterRole: 'Full-Stack and AI developer (fresher, B.Tech CSE AI & ML, graduating 2027)',
   location: 'Nellore, India',
+  recruiterLocation: 'Nellore, open to work across India and willing to relocate',
   availability: 'Open to work across India and willing to relocate',
+  languages: ['English', 'Telugu', 'Hindi'],
   degree: "B.Tech CSE (AI & ML) '27",
   cgpa: '7.01',
   email: 'chbharathkalyan666@gmail.com',

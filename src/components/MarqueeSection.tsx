@@ -45,32 +45,32 @@ export const MarqueeSection: React.FC = () => {
 
   return (
     <div
-      className="w-full py-8 overflow-hidden relative"
+      className="w-full py-5 overflow-hidden relative"
       style={{
         backgroundColor: isDark ? '#111111' : '#FFD84D',
         borderTop: `3px solid ${ink}`,
         borderBottom: `3px solid ${ink}`,
       }}
     >
-      <div
-        className="flex gap-4 whitespace-nowrap will-change-transform animate-marquee"
-      >
+      <div className="flex gap-4 whitespace-nowrap will-change-transform animate-marquee">
         {items.map((tech, index) => {
           const colorIdx = index % pillColors.length;
-          const bgColor = colorIdx === 4 ? (isDark ? '#222222' : '#FFFFFF') : pillColors[colorIdx];
+          const isNeutral = colorIdx === 4;
+          const bgColor = isNeutral ? (isDark ? '#222222' : '#FFFFFF') : pillColors[colorIdx];
+          const textColor = isNeutral && isDark ? '#FFFFFF' : '#111111';
           return (
             <div
               key={`${tech.name}-${index}`}
-              className="flex items-center gap-2.5 px-5 py-2.5 shrink-0 font-poppins font-bold text-sm"
+              className="flex items-center gap-2.5 px-4 py-2 shrink-0 font-poppins font-bold text-sm"
               style={{
                 background: bgColor,
                 border: `2px solid ${ink}`,
                 borderRadius: '8px',
                 boxShadow: `3px 3px 0px ${shadowColor}`,
-                color: '#111111',
+                color: textColor,
               }}
             >
-              <span style={{ color: '#111111' }}>{getIcon(tech.icon)}</span>
+              <span style={{ color: textColor }}>{getIcon(tech.icon)}</span>
               {tech.name}
             </div>
           );

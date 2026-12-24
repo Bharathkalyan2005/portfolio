@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
@@ -18,7 +18,6 @@ export const SkillsSection: React.FC = () => {
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
   const bg = isDark ? '#111111' : '#FFFFFF';
-  const sectionBg = isDark ? '#111111' : '#FFFFFF';
 
   const getCategoryIcon = (iconName: string) => {
     const props = { className: 'w-5 h-5', style: { color: '#111111' } };
@@ -36,12 +35,13 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="relative py-24 px-5 md:px-10"
+      className="relative py-14 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
       style={{ backgroundColor: isDark ? '#1A1A1A' : '#F7F7F7' }}
     >
       {/* Dot background */}
       <div
         className="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
         style={{
           backgroundImage: 'radial-gradient(circle, #CCCCCC 1px, transparent 1px)',
           backgroundSize: '28px 28px',
@@ -63,41 +63,43 @@ export const SkillsSection: React.FC = () => {
         </motion.div>
 
         <motion.h2
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="font-poppins font-black mb-16"
+          transition={{ duration: 0.6 }}
+          className="font-poppins font-black mb-10"
           style={{
-            fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+            fontSize: 'clamp(2rem, 5vw, 3.25rem)',
             color: ink,
-            lineHeight: 1.1,
+            lineHeight: 1.15,
           }}
         >
           Skills &{' '}
           <span
             style={{
               background: '#FFD84D',
+              color: '#111111',
               padding: '2px 10px',
               border: `3px solid ${ink}`,
               borderRadius: '8px',
               boxShadow: `4px 4px 0px ${shadowColor}`,
+              display: 'inline-block',
             }}
           >
             Technologies
           </span>
         </motion.h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {PORTFOLIO_DATA.skills.map((sc, index) => {
             const catColor = categoryColors[sc.category] || '#6FE8E0';
             return (
               <motion.div
                 key={sc.category}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
                 className="p-5 group"
                 style={{
                   background: bg,
@@ -115,7 +117,7 @@ export const SkillsSection: React.FC = () => {
                 {/* Category header */}
                 <div className="flex items-center gap-3 mb-4">
                   <div
-                    className="w-10 h-10 flex items-center justify-center"
+                    className="w-10 h-10 flex items-center justify-center shrink-0"
                     style={{
                       background: catColor,
                       border: `2px solid ${ink}`,
@@ -125,10 +127,7 @@ export const SkillsSection: React.FC = () => {
                   >
                     {getCategoryIcon(sc.iconName)}
                   </div>
-                  <h3
-                    className="font-poppins font-black text-base"
-                    style={{ color: ink }}
-                  >
+                  <h3 className="font-poppins font-black text-base" style={{ color: ink }}>
                     {sc.category}
                   </h3>
                 </div>
@@ -145,7 +144,6 @@ export const SkillsSection: React.FC = () => {
                         borderRadius: '6px',
                         boxShadow: `2px 2px 0px ${shadowColor}`,
                         color: ink,
-                        transition: 'background 0.15s ease',
                       }}
                     >
                       {skill}

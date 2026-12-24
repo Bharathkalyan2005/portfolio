@@ -13,16 +13,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
   const bg = isDark ? '#111111' : '#FFFFFF';
+  const accentText = isDark ? '#6FE8E0' : '#0F766E';
 
   return (
     <section
       id="about"
-      className="relative py-24 px-5 md:px-10 overflow-hidden"
+      className="relative py-14 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
       style={{ backgroundColor: isDark ? '#1A1A1A' : '#F7F7F7' }}
     >
       {/* Background dots */}
       <div
         className="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
         style={{
           backgroundImage: 'radial-gradient(circle, #CCCCCC 1px, transparent 1px)',
           backgroundSize: '28px 28px',
@@ -37,30 +39,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="section-tag mb-8 w-fit"
+          className="section-tag mb-6 w-fit"
           style={{ border: `2px solid ${ink}`, color: '#111111' }}
         >
           👤 About Me
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 items-start">
           {/* Left: Heading */}
           <div className="lg:col-span-2">
             <motion.h2
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.6 }}
               className="font-poppins font-black leading-tight"
               style={{
-                fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+                fontSize: 'clamp(2.25rem, 5vw, 3.75rem)',
                 color: ink,
               }}
             >
-              Who am<br />
+              Who am
+              <br />
               <span
                 style={{
                   background: '#6FE8E0',
+                  color: '#111111',
                   padding: '2px 8px',
                   border: `3px solid ${ink}`,
                   borderRadius: '8px',
@@ -77,13 +81,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="space-y-3 mt-8"
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="space-y-3 mt-6"
             >
               {[
-                { icon: <MapPin className="w-4 h-4" />, text: PORTFOLIO_DATA.location, color: '#FFD84D' },
-                { icon: <GraduationCap className="w-4 h-4" />, text: PORTFOLIO_DATA.degree, color: '#6FE8E0' },
-                { icon: <Briefcase className="w-4 h-4" />, text: PORTFOLIO_DATA.availability, color: '#A8F5A2' },
+                { icon: <MapPin className="w-4 h-4 shrink-0" />, text: PORTFOLIO_DATA.location, color: '#FFD84D' },
+                { icon: <GraduationCap className="w-4 h-4 shrink-0" />, text: PORTFOLIO_DATA.degree, color: '#6FE8E0' },
+                { icon: <Briefcase className="w-4 h-4 shrink-0" />, text: PORTFOLIO_DATA.availability, color: '#A8F5A2' },
               ].map((item, i) => (
                 <div
                   key={i}
@@ -97,20 +101,20 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
                   }}
                 >
                   {item.icon}
-                  {item.text}
+                  <span>{item.text}</span>
                 </div>
               ))}
             </motion.div>
           </div>
 
           {/* Right: Bio + Button */}
-          <div className="lg:col-span-3 space-y-6">
+          <div className="lg:col-span-3 space-y-5">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="p-6 sm:p-8"
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="p-5 sm:p-7"
               style={{
                 background: bg,
                 border: `3px solid ${ink}`,
@@ -118,16 +122,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
                 boxShadow: `6px 6px 0px ${shadowColor}`,
               }}
             >
-              {/* Handwriting callout */}
               <p
-                className="font-hand text-xl font-bold mb-4"
-                style={{ color: '#6FE8E0', WebkitTextStroke: `0.5px ${ink}` }}
+                className="font-hand text-xl font-bold mb-3"
+                style={{ color: accentText }}
               >
                 "I turn messy data into shipped products ✨"
               </p>
               <p
-                className="font-poppins text-base leading-relaxed"
-                style={{ color: isDark ? '#CCCCCC' : '#444444' }}
+                className="font-poppins text-sm sm:text-base leading-relaxed"
+                style={{ color: isDark ? '#E0E0E0' : '#333333' }}
               >
                 {PORTFOLIO_DATA.bio}
               </p>
@@ -138,13 +141,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               className="grid grid-cols-1 sm:grid-cols-3 gap-4"
             >
               {PORTFOLIO_DATA.stats.map((stat, i) => (
                 <div
                   key={stat.label}
-                  className="p-4 text-center"
+                  className="p-3.5 text-center"
                   style={{
                     background: i % 2 === 0 ? '#FFD84D' : '#6FE8E0',
                     border: `3px solid ${ink}`,
@@ -153,7 +156,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
                   }}
                 >
                   <p className="font-poppins font-black text-2xl" style={{ color: '#111111' }}>
-                    {stat.value}{stat.suffix}
+                    {stat.value}
+                    {stat.suffix}
                   </p>
                   <p className="font-poppins font-semibold text-xs mt-1" style={{ color: '#111111' }}>
                     {stat.label}
@@ -163,10 +167,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
             </motion.div>
 
             <motion.button
+              type="button"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
               onClick={onContactClick}
               className="flex items-center gap-2 px-6 py-3 font-poppins font-bold text-sm btn-press"
               style={{

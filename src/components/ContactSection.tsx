@@ -9,6 +9,7 @@ export const ContactSection: React.FC = () => {
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
   const bg = isDark ? '#111111' : '#FFFFFF';
+  const accentText = isDark ? '#6FE8E0' : '#0F766E';
 
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -44,12 +45,13 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative py-24 px-5 md:px-10 overflow-hidden"
+      className="relative py-14 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
       style={{ backgroundColor: isDark ? '#1A1A1A' : '#F7F7F7' }}
     >
       {/* Dot background */}
       <div
         className="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
         style={{
           backgroundImage: 'radial-gradient(circle, #CCCCCC 1px, transparent 1px)',
           backgroundSize: '28px 28px',
@@ -57,7 +59,7 @@ export const ContactSection: React.FC = () => {
         }}
       />
 
-      <div className="max-w-4xl mx-auto relative z-10 space-y-12">
+      <div className="max-w-4xl mx-auto relative z-10 space-y-8">
         {/* Section tag */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -72,24 +74,25 @@ export const ContactSection: React.FC = () => {
 
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
           className="space-y-3"
         >
           <h2
             className="font-poppins font-black"
             style={{
-              fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
+              fontSize: 'clamp(2.25rem, 6vw, 4rem)',
               color: ink,
-              lineHeight: 1.0,
+              lineHeight: 1.05,
             }}
           >
             Let's build{' '}
             <span
               style={{
                 background: '#FFD84D',
+                color: '#111111',
                 padding: '2px 12px',
                 border: `3px solid ${ink}`,
                 borderRadius: '8px',
@@ -101,15 +104,15 @@ export const ContactSection: React.FC = () => {
             </span>
           </h2>
           <p
-            className="font-poppins text-base max-w-xl"
-            style={{ color: isDark ? '#AAAAAA' : '#555555' }}
+            className="font-poppins text-sm sm:text-base max-w-xl"
+            style={{ color: isDark ? '#E0E0E0' : '#333333' }}
           >
             Whether you have a full-stack project, an AI model to train, or a dataset needing clarity — I'm ready to ship.
           </p>
 
           {/* Available badge */}
           <div
-            className="inline-flex items-center gap-2 px-4 py-2 font-poppins font-bold text-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 font-poppins font-bold text-xs sm:text-sm"
             style={{
               background: '#A8F5A2',
               border: `2px solid ${ink}`,
@@ -118,21 +121,21 @@ export const ContactSection: React.FC = () => {
               color: '#111111',
             }}
           >
-            <span className="w-2 h-2 rounded-full bg-green-600 animate-pulse" />
-            Available for Opportunities
+            <span className="w-2 h-2 rounded-full bg-green-700 animate-pulse shrink-0" />
+            <span>Available for Opportunities</span>
           </div>
         </motion.div>
 
-        {/* Email copy pill */}
+        {/* Email copy pill & social links */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex items-center gap-4 flex-wrap"
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="flex items-center gap-3 sm:gap-4 flex-wrap"
         >
           <div
-            className="flex items-center gap-3 px-5 py-3 font-poppins font-semibold text-sm"
+            className="flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-5 py-2.5 font-poppins font-semibold text-xs sm:text-sm max-w-full min-w-0"
             style={{
               background: bg,
               border: `3px solid ${ink}`,
@@ -141,11 +144,13 @@ export const ContactSection: React.FC = () => {
               color: ink,
             }}
           >
-            <Mail className="w-4 h-4" style={{ color: '#6FE8E0' }} />
-            <span>{PORTFOLIO_DATA.email}</span>
+            <Mail className="w-4 h-4 shrink-0" style={{ color: accentText }} />
+            <span className="break-all">{PORTFOLIO_DATA.email}</span>
             <button
+              type="button"
               onClick={handleCopyEmail}
-              className="p-1.5 btn-press"
+              aria-label={copied ? 'Email address copied' : 'Copy email address'}
+              className="p-1.5 btn-press shrink-0"
               style={{
                 background: '#FFD84D',
                 border: `2px solid ${ink}`,
@@ -162,16 +167,35 @@ export const ContactSection: React.FC = () => {
           {/* Social links */}
           <div className="flex items-center gap-3">
             {[
-              { href: PORTFOLIO_DATA.github, icon: <Github className="w-5 h-5" />, label: 'GitHub', color: '#111111', textColor: '#FFFFFF' },
-              { href: PORTFOLIO_DATA.linkedin, icon: <Linkedin className="w-5 h-5" />, label: 'LinkedIn', color: '#6FE8E0', textColor: '#111111' },
-              { href: `mailto:${PORTFOLIO_DATA.email}`, icon: <Mail className="w-5 h-5" />, label: 'Email', color: '#FFD84D', textColor: '#111111' },
+              {
+                href: PORTFOLIO_DATA.github,
+                icon: <Github className="w-5 h-5" />,
+                label: 'Open Bharath Kalyan GitHub profile',
+                color: '#111111',
+                textColor: '#FFFFFF',
+              },
+              {
+                href: PORTFOLIO_DATA.linkedin,
+                icon: <Linkedin className="w-5 h-5" />,
+                label: 'Open Bharath Kalyan LinkedIn profile',
+                color: '#6FE8E0',
+                textColor: '#111111',
+              },
+              {
+                href: `mailto:${PORTFOLIO_DATA.email}`,
+                icon: <Mail className="w-5 h-5" />,
+                label: 'Send email to Bharath Kalyan',
+                color: '#FFD84D',
+                textColor: '#111111',
+              },
             ].map((s) => (
               <a
                 key={s.label}
                 href={s.href}
                 target={s.href.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
+                rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 aria-label={s.label}
+                title={s.label}
                 className="w-11 h-11 flex items-center justify-center btn-press"
                 style={{
                   background: isDark ? '#222222' : s.color,
@@ -189,12 +213,12 @@ export const ContactSection: React.FC = () => {
 
         {/* Contact form */}
         <motion.form
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
           onSubmit={handleSubmit}
-          className="p-6 sm:p-10 space-y-4"
+          className="p-5 sm:p-8 space-y-4"
           style={{
             background: bg,
             border: `3px solid ${ink}`,
@@ -202,23 +226,21 @@ export const ContactSection: React.FC = () => {
             boxShadow: `8px 8px 0px ${shadowColor}`,
           }}
         >
-          {/* Handwriting callout */}
-          <p
-            className="font-hand text-2xl font-bold mb-2"
-            style={{ color: '#6FE8E0', WebkitTextStroke: `0.5px ${ink}` }}
-          >
+          <p className="font-hand text-2xl font-bold mb-1" style={{ color: accentText }}>
             Drop me a message! 📝
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
+                htmlFor="contact-name"
                 className="block font-poppins font-bold text-xs mb-1.5"
                 style={{ color: ink }}
               >
                 Your Name
               </label>
               <input
+                id="contact-name"
                 type="text"
                 required
                 placeholder="Jane Doe"
@@ -231,12 +253,14 @@ export const ContactSection: React.FC = () => {
             </div>
             <div>
               <label
+                htmlFor="contact-email"
                 className="block font-poppins font-bold text-xs mb-1.5"
                 style={{ color: ink }}
               >
                 Your Email
               </label>
               <input
+                id="contact-email"
                 type="email"
                 required
                 placeholder="jane@example.com"
@@ -251,12 +275,14 @@ export const ContactSection: React.FC = () => {
 
           <div>
             <label
+              htmlFor="contact-message"
               className="block font-poppins font-bold text-xs mb-1.5"
               style={{ color: ink }}
             >
               Project Details or Message
             </label>
             <textarea
+              id="contact-message"
               rows={4}
               required
               placeholder="Hi Bharath, let's discuss a potential project..."
@@ -270,7 +296,7 @@ export const ContactSection: React.FC = () => {
 
           <button
             type="submit"
-            className="w-full py-4 flex items-center justify-center gap-2 font-poppins font-black text-sm btn-press"
+            className="w-full py-3.5 flex items-center justify-center gap-2 font-poppins font-black text-sm btn-press"
             style={{
               background: '#6FE8E0',
               border: `3px solid ${ink}`,
@@ -286,8 +312,11 @@ export const ContactSection: React.FC = () => {
 
         {/* Footer */}
         <div
-          className="pt-8 text-center font-poppins text-xs"
-          style={{ color: isDark ? '#666666' : '#999999', borderTop: `2px solid ${isDark ? '#333333' : '#E5E5E5'}` }}
+          className="pt-6 text-center font-poppins text-xs"
+          style={{
+            color: isDark ? '#CCCCCC' : '#444444',
+            borderTop: `2px solid ${isDark ? '#333333' : '#E5E5E5'}`,
+          }}
         >
           <p>
             © {new Date().getFullYear()} Chapala Bharath Kalyan. Built with React, TypeScript & Tailwind CSS.
@@ -297,7 +326,7 @@ export const ContactSection: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold hover:underline mt-1 inline-block"
-            style={{ color: '#6FE8E0' }}
+            style={{ color: accentText }}
           >
             github.com/Bharathkalyan2005
           </a>

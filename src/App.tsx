@@ -2,6 +2,7 @@ import React from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { RecruiterStrip } from './components/RecruiterStrip';
 import { MarqueeSection } from './components/MarqueeSection';
 import { AboutSection } from './components/AboutSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -25,6 +26,7 @@ export const AppContent: React.FC = () => {
       {/* Main Sections */}
       <main>
         <HeroSection onContactClick={handleScrollToContact} />
+        <RecruiterStrip />
         <MarqueeSection />
         <AboutSection onContactClick={handleScrollToContact} />
         <ExperienceSection />

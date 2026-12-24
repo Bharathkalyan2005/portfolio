@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA, ProjectItem } from '../data/portfolioData';
 import { ProjectWidget } from './ProjectWidgets';
 import { useTheme } from '../context/ThemeContext';
-import { ExternalLink, Github, Sparkles } from 'lucide-react';
+import { ExternalLink, Github, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 
 const projectAccentColors = ['#FFD84D', '#6FE8E0', '#A8F5A2', '#FFB3D1'];
 
@@ -16,7 +16,7 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="relative py-24 px-5 md:px-10"
+      className="relative py-14 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
       style={{ backgroundColor: sectionBg }}
     >
       <div className="max-w-5xl mx-auto">
@@ -34,32 +34,34 @@ export const ProjectsSection: React.FC = () => {
 
         {/* Heading 1: Featured Projects */}
         <motion.h2
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="font-poppins font-black mb-12"
+          transition={{ duration: 0.6 }}
+          className="font-poppins font-black mb-8"
           style={{
-            fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+            fontSize: 'clamp(2rem, 5vw, 3.25rem)',
             color: ink,
-            lineHeight: 1.1,
+            lineHeight: 1.15,
           }}
         >
           Featured{' '}
           <span
             style={{
               background: '#6FE8E0',
+              color: '#111111',
               padding: '2px 10px',
               border: `3px solid ${ink}`,
               borderRadius: '8px',
               boxShadow: `4px 4px 0px ${shadowColor}`,
+              display: 'inline-block',
             }}
           >
             Projects
           </span>
         </motion.h2>
 
-        <div className="space-y-10">
+        <div className="space-y-7">
           {PORTFOLIO_DATA.featuredProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
@@ -73,32 +75,34 @@ export const ProjectsSection: React.FC = () => {
 
         {/* Heading 2: Client Projects */}
         <motion.h2
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="font-poppins font-black mt-24 mb-12"
+          transition={{ duration: 0.6 }}
+          className="font-poppins font-black mt-14 mb-8"
           style={{
-            fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+            fontSize: 'clamp(2rem, 5vw, 3.25rem)',
             color: ink,
-            lineHeight: 1.1,
+            lineHeight: 1.15,
           }}
         >
           Client{' '}
           <span
             style={{
               background: '#FFD84D',
+              color: '#111111',
               padding: '2px 10px',
               border: `3px solid ${ink}`,
               borderRadius: '8px',
               boxShadow: `4px 4px 0px ${shadowColor}`,
+              display: 'inline-block',
             }}
           >
             Projects
           </span>
         </motion.h2>
 
-        <div className="space-y-10">
+        <div className="space-y-7">
           {PORTFOLIO_DATA.clientProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
@@ -128,31 +132,56 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   accentColor,
 }) => {
   const { isDark } = useTheme();
+  const [showMobileDetails, setShowMobileDetails] = useState(false);
+
   const ink = isDark ? '#FFFFFF' : '#111111';
   const shadowColor = isDark ? '#FFFFFF' : '#111111';
   const bg = isDark ? '#111111' : '#FFFFFF';
-  const hasLinks = Boolean(project.links?.length || project.githubUrl);
+  const hasLinks = Boolean(project.demoUrl || project.links?.length || project.githubUrl);
+
+  const renderVisual = () => {
+    if (project.screenshot) {
+      return (
+        <div
+          className="overflow-hidden"
+          style={{
+            border: `3px solid ${ink}`,
+            borderRadius: '10px',
+            boxShadow: `4px 4px 0px ${shadowColor}`,
+            background: isDark ? '#1A1A1A' : '#F9F9F9',
+          }}
+        >
+          <img
+            src={project.screenshot}
+            alt={`${project.title} project screenshot`}
+            className="w-full h-auto object-cover block"
+          />
+        </div>
+      );
+    }
+    return <ProjectWidget type={project.type} isDark={isDark} />;
+  };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, delay: index * 0.08 }}
-      className="p-6 sm:p-8"
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.55, delay: index * 0.06 }}
+      className="p-4 sm:p-6"
       style={{
         background: bg,
         border: `3px solid ${ink}`,
         borderRadius: '12px',
-        boxShadow: `8px 8px 0px ${shadowColor}`,
+        boxShadow: `7px 7px 0px ${shadowColor}`,
       }}
     >
       {/* Top header row */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div className="flex items-center gap-3.5 min-w-0">
           {/* Number badge */}
           <span
-            className="font-poppins font-black text-3xl w-14 h-14 flex items-center justify-center shrink-0"
+            className="font-poppins font-black text-2xl sm:text-3xl w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0"
             style={{
               background: accentColor,
               border: `3px solid ${ink}`,
@@ -163,8 +192,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           >
             {displayNumber}
           </span>
-          <div>
-            {/* Category badge */}
+          <div className="min-w-0">
             <span
               className="inline-flex items-center gap-1 px-2.5 py-0.5 font-poppins font-bold text-xs mb-1"
               style={{
@@ -177,16 +205,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             >
               {project.group === 'Client' ? '👔 Client' : '⚡ Featured'}
             </span>
-            <h3
-              className="font-poppins font-black text-xl"
-              style={{ color: ink }}
-            >
+            <h3 className="font-poppins font-black text-lg sm:text-xl leading-snug" style={{ color: ink }}>
               {project.title}
             </h3>
             {project.subtitle && (
               <p
                 className="font-poppins font-semibold text-xs mt-0.5"
-                style={{ color: isDark ? '#AAAAAA' : '#666666' }}
+                style={{ color: isDark ? '#D4D4D4' : '#444444' }}
               >
                 {project.subtitle}
               </p>
@@ -194,22 +219,40 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
         </div>
 
-        {/* Action buttons — rendered only when links exist */}
+        {/* Action buttons — only rendered when links exist */}
         {hasLinks && (
-          <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
-            {project.links?.map((link, linkIdx) => (
+          <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3.5 py-2 font-poppins font-bold text-xs btn-press"
+                style={{
+                  background: accentColor,
+                  border: `2px solid ${ink}`,
+                  borderRadius: '8px',
+                  boxShadow: `3px 3px 0px ${shadowColor}`,
+                  color: '#111111',
+                }}
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Live
+              </a>
+            )}
+            {project.links?.map((link) => (
               <a
                 key={link.url}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 font-poppins font-bold text-xs btn-press"
+                className="flex items-center gap-1.5 px-3.5 py-2 font-poppins font-bold text-xs btn-press"
                 style={{
-                  background: linkIdx === 0 ? accentColor : (isDark ? '#222222' : '#FFFFFF'),
+                  background: isDark ? '#222222' : '#FFFFFF',
                   border: `2px solid ${ink}`,
                   borderRadius: '8px',
-                  boxShadow: `4px 4px 0px ${shadowColor}`,
-                  color: linkIdx === 0 ? '#111111' : ink,
+                  boxShadow: `3px 3px 0px ${shadowColor}`,
+                  color: ink,
                 }}
               >
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -221,12 +264,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 font-poppins font-bold text-xs btn-press"
+                className="flex items-center gap-1.5 px-3.5 py-2 font-poppins font-bold text-xs btn-press"
                 style={{
                   background: isDark ? '#222222' : '#FFFFFF',
                   border: `2px solid ${ink}`,
                   borderRadius: '8px',
-                  boxShadow: `4px 4px 0px ${shadowColor}`,
+                  boxShadow: `3px 3px 0px ${shadowColor}`,
                   color: ink,
                 }}
               >
@@ -239,26 +282,50 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       </div>
 
       {/* Middle content row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-        {/* Left: description, highlights, stack */}
-        <div className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        {/* Left: bold one-line result, description, what I did, highlights, stack */}
+        <div className="space-y-3">
+          {/* Bold one-line result first */}
+          <p
+            className="font-poppins font-black text-xs sm:text-sm px-3 py-2"
+            style={{
+              background: accentColor,
+              border: `2px solid ${ink}`,
+              borderRadius: '8px',
+              color: '#111111',
+            }}
+          >
+            {project.result}
+          </p>
+
           <p
             className="font-poppins text-sm leading-relaxed"
-            style={{ color: isDark ? '#CCCCCC' : '#444444' }}
+            style={{ color: isDark ? '#E0E0E0' : '#333333' }}
           >
             {project.description}
           </p>
 
-          <ul className="space-y-2">
+          {/* Short "What I did" line */}
+          <p
+            className="font-poppins text-xs leading-relaxed"
+            style={{ color: isDark ? '#D4D4D4' : '#333333' }}
+          >
+            <span className="font-bold" style={{ color: ink }}>
+              What I did:{' '}
+            </span>
+            {project.whatIDid}
+          </p>
+
+          <ul className="space-y-1.5">
             {project.highlights.map((h, i) => (
               <li
                 key={i}
                 className="flex items-start gap-2 font-poppins text-xs font-semibold"
-                style={{ color: isDark ? '#CCCCCC' : '#333333' }}
+                style={{ color: isDark ? '#E0E0E0' : '#222222' }}
               >
                 <Sparkles
                   className="w-3.5 h-3.5 shrink-0 mt-0.5"
-                  style={{ color: accentColor === '#FFD84D' ? '#E8A200' : accentColor }}
+                  style={{ color: isDark ? accentColor : '#111111' }}
                 />
                 <span>{h}</span>
               </li>
@@ -285,9 +352,33 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
         </div>
 
-        {/* Right: widget */}
+        {/* Right: Desktop always-visible widget/screenshot; Mobile collapsed behind "See details" toggle */}
         <div>
-          <ProjectWidget type={project.type} isDark={isDark} />
+          <div className="md:hidden">
+            <button
+              type="button"
+              onClick={() => setShowMobileDetails((prev) => !prev)}
+              aria-expanded={showMobileDetails}
+              className="w-full flex items-center justify-between px-3.5 py-2 font-poppins font-bold text-xs btn-press"
+              style={{
+                background: isDark ? '#222222' : '#F5F5F5',
+                border: `2px solid ${ink}`,
+                borderRadius: '8px',
+                boxShadow: `3px 3px 0px ${shadowColor}`,
+                color: ink,
+              }}
+            >
+              <span>{showMobileDetails ? 'Hide details' : 'See details'}</span>
+              {showMobileDetails ? (
+                <ChevronUp className="w-4 h-4" />
+              ) : (
+                <ChevronDown className="w-4 h-4" />
+              )}
+            </button>
+            {showMobileDetails && <div className="mt-3">{renderVisual()}</div>}
+          </div>
+
+          <div className="hidden md:block">{renderVisual()}</div>
         </div>
       </div>
     </motion.div>
