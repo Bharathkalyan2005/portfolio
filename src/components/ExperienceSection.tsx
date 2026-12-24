@@ -50,7 +50,6 @@ export const ExperienceSection: React.FC = () => {
             lineHeight: 1.15,
           }}
         >
-          Engineering ·{' '}
           <span
             style={{
               background: '#FFD84D',
@@ -62,9 +61,9 @@ export const ExperienceSection: React.FC = () => {
               display: 'inline-block',
             }}
           >
-            AI
+            Generative AI
           </span>{' '}
-          · Operations
+          · Engineering · Operations
         </motion.h2>
 
         {/* Timeline */}

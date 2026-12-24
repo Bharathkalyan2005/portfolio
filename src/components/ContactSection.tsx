@@ -107,7 +107,7 @@ export const ContactSection: React.FC = () => {
             className="font-poppins text-sm sm:text-base max-w-xl"
             style={{ color: isDark ? '#E0E0E0' : '#333333' }}
           >
-            Whether you have a full-stack project, an AI model to train, or a dataset needing clarity — I'm ready to ship.
+            Whether you need a Generative AI or RAG application, an ML model, or a full-stack AI product — I'm ready to build.
           </p>
 
           {/* Available badge */}

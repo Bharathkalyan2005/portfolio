@@ -58,7 +58,7 @@ export const Navbar: React.FC = () => {
               color: inkColor,
             }}
           >
-            Full-Stack & AI Dev
+            GenAI & AI/ML Dev
           </div>
         </a>
 

@@ -12,15 +12,15 @@ interface HeroSectionProps {
 }
 
 const heroSkillPills = [
-  { name: 'Next.js', icon: <Layers className="w-3.5 h-3.5" /> },
-  { name: 'React', icon: <Atom className="w-3.5 h-3.5" /> },
-  { name: 'TypeScript', icon: <Code2 className="w-3.5 h-3.5" /> },
+  { name: 'Generative AI', icon: <Sparkles className="w-3.5 h-3.5" /> },
+  { name: 'RAG', icon: <Sparkles className="w-3.5 h-3.5" /> },
+  { name: 'Machine Learning', icon: <Brain className="w-3.5 h-3.5" /> },
   { name: 'Python', icon: <Code2 className="w-3.5 h-3.5" /> },
   { name: 'FastAPI', icon: <Zap className="w-3.5 h-3.5" /> },
   { name: 'PostgreSQL', icon: <Database className="w-3.5 h-3.5" /> },
-  { name: 'RAG', icon: <Sparkles className="w-3.5 h-3.5" /> },
+  { name: 'Next.js', icon: <Layers className="w-3.5 h-3.5" /> },
+  { name: 'React', icon: <Atom className="w-3.5 h-3.5" /> },
   { name: 'Power BI', icon: <BarChart3 className="w-3.5 h-3.5" /> },
-  { name: 'Machine Learning', icon: <Brain className="w-3.5 h-3.5" /> },
 ];
 
 // SVG curly arrow for annotation
@@ -130,7 +130,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
               className="font-poppins text-sm sm:text-base md:text-lg leading-relaxed max-w-lg"
               style={{ color: isDark ? '#E0E0E0' : '#333333' }}
             >
-              Based in Nellore, India, I'm a Computer Science (AI & ML) undergrad and full-stack developer. I love working with data pipelines, machine learning models, and building clean, practical web apps.
+              Based in Nellore, India, I'm a Computer Science (AI & ML) undergrad focused on Generative AI, RAG systems, and machine learning. I build LLM-powered applications, predictive models, and full-stack AI products.
             </motion.p>
 
             {/* Availability & Relocation Pill */}
@@ -308,7 +308,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
                 <PeeledCorner />
                 <img
                   src="/avatar.jpg"
-                  alt="Illustrated portrait of Chapala Bharath Kalyan, Full-Stack and AI Developer"
+                  alt="Illustrated portrait of Chapala Bharath Kalyan, Generative AI and AI/ML Developer"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -329,7 +329,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
             >
-              🤖 AI & Full-Stack Developer
+              🤖 Generative AI & ML Developer
             </motion.div>
           </motion.div>
         </div>

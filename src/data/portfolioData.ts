@@ -273,9 +273,9 @@ const allProjects: ProjectItem[] = [...featuredProjects, ...clientProjects];
 export const PORTFOLIO_DATA = {
   name: 'Bharath Kalyan',
   fullName: 'Chapala Bharath Kalyan',
-  title: 'Software Engineer & AI Builder',
-  subTitle: 'Building things with data & code.',
-  recruiterRole: 'Full-Stack and AI developer (fresher, B.Tech CSE AI & ML, graduating 2027)',
+  title: 'Generative AI & AI/ML Developer',
+  subTitle: 'Building Generative AI systems with data & code.',
+  recruiterRole: 'Generative AI & AI/ML developer (fresher, B.Tech CSE AI & ML, graduating 2027)',
   location: 'Nellore, India',
   recruiterLocation: 'Nellore, open to work across India and willing to relocate',
   availability: 'Open to work across India and willing to relocate',
@@ -286,7 +286,7 @@ export const PORTFOLIO_DATA = {
   github: 'https://github.com/Bharathkalyan2005',
   linkedin: 'https://www.linkedin.com/in/ch-bharath-kalyan-9b29132ba',
 
-  bio: "I'm a Computer Science undergraduate specializing in AI & ML, with hands-on experience across Python, SQL, PostgreSQL, FastAPI, React, Next.js, TypeScript, and Power BI. I build full-stack web applications, RAG systems, analytics dashboards, and machine learning models.",
+  bio: "I'm a Computer Science undergraduate specializing in AI & ML, focused on Generative AI, RAG architectures, and machine learning with Python, FastAPI, PostgreSQL, and pgvector. I build cited RAG applications, LLM-powered analytics platforms, predictive models, and full-stack web apps with Next.js and React.",
 
   stats: [
     { label: 'Internships & Roles', value: experiences.length, suffix: '' },
@@ -295,20 +295,20 @@ export const PORTFOLIO_DATA = {
   ] as StatItem[],
 
   techStack: [
+    { name: 'Generative AI', icon: 'Sparkles' },
+    { name: 'RAG', icon: 'Search' },
+    { name: 'Machine Learning', icon: 'Brain' },
     { name: 'Python', icon: 'Code2' },
     { name: 'FastAPI', icon: 'Zap' },
+    { name: 'PostgreSQL', icon: 'Database' },
+    { name: 'Streamlit', icon: 'Layout' },
     { name: 'Next.js', icon: 'Layers' },
     { name: 'React.js', icon: 'Atom' },
     { name: 'TypeScript', icon: 'FileCode2' },
     { name: 'JavaScript', icon: 'FileCode' },
-    { name: 'PostgreSQL', icon: 'Database' },
     { name: 'SQL', icon: 'Server' },
-    { name: 'Generative AI', icon: 'Sparkles' },
-    { name: 'RAG', icon: 'Search' },
-    { name: 'Machine Learning', icon: 'Brain' },
     { name: 'Power BI', icon: 'BarChart3' },
     { name: 'Excel', icon: 'Table' },
-    { name: 'Streamlit', icon: 'Layout' },
     { name: 'Git', icon: 'GitBranch' },
     { name: 'Vercel', icon: 'Globe' },
     { name: 'VS Code', icon: 'Terminal' },
@@ -322,11 +322,6 @@ export const PORTFOLIO_DATA = {
 
   skills: [
     {
-      category: 'Programming',
-      iconName: 'Code',
-      skills: ['Python', 'SQL', 'TypeScript', 'JavaScript', 'Java', 'C'],
-    },
-    {
       category: 'AI & ML',
       iconName: 'Brain',
       skills: [
@@ -338,6 +333,11 @@ export const PORTFOLIO_DATA = {
         'Data Preprocessing',
         'Prompt Engineering',
       ],
+    },
+    {
+      category: 'Programming',
+      iconName: 'Code',
+      skills: ['Python', 'SQL', 'TypeScript', 'JavaScript', 'Java', 'C'],
     },
     {
       category: 'Data Analytics',
