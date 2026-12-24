@@ -136,36 +136,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onContactClick }) =>
               </p>
             </motion.div>
 
-            {/* Stats */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-4"
-            >
-              {PORTFOLIO_DATA.stats.map((stat, i) => (
-                <div
-                  key={stat.label}
-                  className="p-3.5 text-center"
-                  style={{
-                    background: i % 2 === 0 ? '#FFD84D' : '#6FE8E0',
-                    border: `3px solid ${ink}`,
-                    borderRadius: '10px',
-                    boxShadow: `4px 4px 0px ${shadowColor}`,
-                  }}
-                >
-                  <p className="font-poppins font-black text-2xl" style={{ color: '#111111' }}>
-                    {stat.value}
-                    {stat.suffix}
-                  </p>
-                  <p className="font-poppins font-semibold text-xs mt-1" style={{ color: '#111111' }}>
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </motion.div>
-
             <motion.button
               type="button"
               initial={{ opacity: 0, y: 20 }}

@@ -316,21 +316,23 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             {project.whatIDid}
           </p>
 
-          <ul className="space-y-1.5">
-            {project.highlights.map((h, i) => (
-              <li
-                key={i}
-                className="flex items-start gap-2 font-poppins text-xs font-semibold"
-                style={{ color: isDark ? '#E0E0E0' : '#222222' }}
-              >
-                <Sparkles
-                  className="w-3.5 h-3.5 shrink-0 mt-0.5"
-                  style={{ color: isDark ? accentColor : '#111111' }}
-                />
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
+          {project.highlights.length > 0 && (
+            <ul className="space-y-1.5">
+              {project.highlights.map((h, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-2 font-poppins text-xs font-semibold"
+                  style={{ color: isDark ? '#E0E0E0' : '#222222' }}
+                >
+                  <Sparkles
+                    className="w-3.5 h-3.5 shrink-0 mt-0.5"
+                    style={{ color: isDark ? accentColor : '#111111' }}
+                  />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {/* Tech stack pills */}
           <div className="flex flex-wrap gap-2 pt-1">

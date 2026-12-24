@@ -96,10 +96,10 @@ export const SkillsSection: React.FC = () => {
             return (
               <motion.div
                 key={sc.category}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.3, delay: index * 0.02 }}
                 className="p-5 group"
                 style={{
                   background: bg,
